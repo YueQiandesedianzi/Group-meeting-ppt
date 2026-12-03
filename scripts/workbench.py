@@ -9,6 +9,14 @@ import sys
 import json
 from types import SimpleNamespace
 
+# Windows GBK 控制台下打印中文会乱码；统一把标准输出/错误切到 UTF-8（可重定向）。
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox, colorchooser
 
@@ -131,14 +139,14 @@ def list_versions(history_dir):
 # ---------------- 工作台界面 ----------------
 
 class Workbench(tk.Tk):
-    def __init__(self):
+    def __init__(self, initial_brief=None):
         super().__init__()
         self.title("组会 PPT 工作台")
         self.geometry("1180x760")
 
         st = load_state()
         self.recent_briefs = [p for p in st.get("recent_briefs", []) if os.path.isfile(p)]
-        self.brief_path = st.get("current_brief") or None
+        self.brief_path = initial_brief or st.get("current_brief") or None
         self.template_name = st.get("template") or "default"
         if self.template_name not in template_names():
             self.template_name = "default"
@@ -671,7 +679,25 @@ class Workbench(tk.Tk):
 
 
 def main():
-    Workbench().mainloop()
+    argv = sys.argv[1:]
+    initial_brief = None
+    if argv:
+        if argv[0] in ("-h", "--help"):
+            print("用法: python scripts/workbench.py [brief.yaml]\n  可选传入一个 brief 文件，启动后直接打开编辑。")
+            return 0
+        candidate = os.path.abspath(argv[0])
+        if not os.path.isfile(candidate):
+            print(f"错误：文件不存在 {candidate}", file=sys.stderr)
+            return 2
+        if not candidate.lower().endswith((".yaml", ".yml")):
+            print(f"提示：{candidate} 不是 .yaml/.yml；工作台仍会尝试打开，但保存时可能被当作非 brief。", file=sys.stderr)
+        initial_brief = candidate
+    try:
+        Workbench(initial_brief).mainloop()
+    except tk.TclError as exc:
+        print(f"无法启动图形工作台：{exc}", file=sys.stderr)
+        print("需要可用的桌面/图形环境；无界面时请直接使用 python scripts/generate_ppt.py <brief.yaml> -o <out.pptx>。", file=sys.stderr)
+        return 2
     return 0
 
 
