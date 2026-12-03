@@ -3,6 +3,15 @@
 """模板向导（Tkinter）：首次使用导入/选择/配置模板（主题级）。"""
 import os
 import sys
+
+# Windows GBK 控制台下打印中文会乱码；统一把标准输出/错误切到 UTF-8（可重定向）。
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
+
 import tkinter as tk
 from tkinter import ttk, filedialog, colorchooser, messagebox
 import zipfile
@@ -291,7 +300,12 @@ def main():
     script_dir = os.path.dirname(os.path.abspath(__file__))
     tdir = os.path.normpath(os.path.join(script_dir, "..", "templates"))
     os.makedirs(tdir, exist_ok=True)
-    Wizard(tdir).mainloop()
+    try:
+        Wizard(tdir).mainloop()
+    except tk.TclError as exc:
+        print(f"无法启动图形向导：{exc}", file=sys.stderr)
+        print("需要可用的桌面/图形环境。无界面时可手动创建模板档案：复制 templates/default.yaml 为 templates/<名称>.yaml，按需修改颜色与字体即可。", file=sys.stderr)
+        return 2
     return 0
 
 

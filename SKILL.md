@@ -26,7 +26,8 @@ description: 生成可编辑的科研组会汇报 PPT（.pptx）。按 brief.yam
 
 ## 工作流
 
-推荐用 `python scripts/workbench.py` 打开图形工作台；以下为脚本化 / Agent 化流程。
+推荐用 `python scripts/workbench.py` 打开图形工作台；可带一个 brief 直接打开编辑：
+`python scripts/workbench.py <brief.yaml>`。以下为脚本化 / Agent 化流程。
 
 1. **首次使用**：若 `templates/` 下没有用户模板且用户想用自己的风格，运行
    `python scripts/template_wizard.py`（无图形环境时对话式询问后直接写 `templates/<name>.yaml`）。
