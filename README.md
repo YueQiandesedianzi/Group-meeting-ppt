@@ -193,10 +193,14 @@ python -m unittest discover -s tests -v
 
 ## 致谢
 
-- 感谢**玻尔（Bohrium）**提供模型 API Token 与网关支持，本项目的脚本调试、文档撰写与测试验证借助其模型服务完成。
+Token 赞助：本项目获得**玻尔（Bohrium）**赞助的 Token 支持，谨致谢意。
+
+公开仓库：YueQiandesedianzi/-cholar-Lineage-Studio。
 - 感谢 [python-pptx](https://python-pptx.readthedocs.io/)、[PyYAML](https://pyyaml.org/)、[Pillow](https://python-pillow.org/)、[lxml](https://lxml.de/)、[NumPy](https://numpy.org/)、[Matplotlib](https://matplotlib.org/) 等开源项目。
 - 仓库不包含任何 Token 或凭据，请在本机自行配置密钥；请勿把密钥写入 `brief.yaml` 或提交到历史目录。
 
 ## 许可证
 
 采用仓库创建时选择的 [MIT License](LICENSE)。字体等第三方资源不随仓库分发，不在该许可证的授权范围内。
+
+许可：MIT，见 LICENSE。
