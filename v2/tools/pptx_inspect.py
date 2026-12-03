@@ -9,6 +9,13 @@ import argparse
 import json
 import os
 import sys
+# Windows GBK 控制台下打印中文会乱码；统一把标准输出/错误切到 UTF-8（可重定向）。
+for _stream in (sys.stdout, sys.stderr):
+    if hasattr(_stream, "reconfigure"):
+        try:
+            _stream.reconfigure(encoding="utf-8", errors="replace")
+        except Exception:
+            pass
 
 from pptx import Presentation
 from pptx.util import Emu
