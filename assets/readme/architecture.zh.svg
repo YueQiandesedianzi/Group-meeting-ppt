@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="428" viewBox="0 0 1200 428" role="img" aria-labelledby="title desc">
+  <title id="title">项目架构</title>
+  <desc id="desc">DSH 从材料出发，经人工确认、选版和微调导出 PPTX。独立工具从 YAML 提纲生成 PPTX。</desc>
+  <rect width="1200" height="428" rx="22" fill="#edf7f1"/>
+  <g font-family="system-ui, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" fill="#192d25">
+    <text x="30" y="55" font-size="42" font-weight="700" fill="#176348">DSH 工作台</text>
+    <rect x="30" y="75" width="330" height="108" rx="13" fill="white" stroke="#c5dacf" stroke-width="2"/>
+    <text x="195" y="121" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">Word、PDF</text>
+    <text x="195" y="164" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">笔记、图片</text>
+    <rect x="412" y="75" width="365" height="108" rx="13" fill="#176348" stroke="#c5dacf" stroke-width="2"/>
+    <text x="594.5" y="121" text-anchor="middle" font-size="43" font-weight="600" fill="white">AI 梳理与确认</text>
+    <text x="594.5" y="164" text-anchor="middle" font-size="43" font-weight="600" fill="white">选版与微调</text>
+    <rect x="856" y="75" width="300" height="108" rx="13" fill="white" stroke="#c5dacf" stroke-width="2"/>
+    <text x="1006" y="121" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">可编辑</text>
+    <text x="1006" y="164" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">PPTX</text>
+    <path d="M372 129h27m-11-11 11 11-11 11M793 129h44m-11-11 11 11-11 11" fill="none" stroke="#176348" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+    <text x="30" y="246" font-size="42" font-weight="700" fill="#51655b">Python · Tkinter · Agent Skill</text>
+    <rect x="30" y="266" width="330" height="108" rx="13" fill="white" stroke="#c5dacf" stroke-width="2"/>
+    <text x="195" y="312" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">YAML 提纲</text>
+    <text x="195" y="355" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">与主题</text>
+    <rect x="412" y="266" width="365" height="108" rx="13" fill="white" stroke="#c5dacf" stroke-width="2"/>
+    <text x="594.5" y="333" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">Python 生成器</text>
+    <rect x="856" y="266" width="300" height="108" rx="13" fill="white" stroke="#c5dacf" stroke-width="2"/>
+    <text x="1006" y="312" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">可编辑</text>
+    <text x="1006" y="355" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">PPTX</text>
+    <path d="M372 320h27m-11-11 11 11-11 11M793 320h44m-11-11 11 11-11 11" fill="none" stroke="#51655b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

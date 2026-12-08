@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="214" viewBox="0 0 1200 214" role="img" aria-labelledby="title desc">
+  <title id="title">Group Meeting PPT</title>
+  <desc id="desc">A source evidence card leads to an editable presentation slide.</desc>
+  <rect width="1200" height="214" rx="22" fill="#edf7f1"/>
+  <text x="55" y="133" font-family="system-ui, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" font-size="76" font-weight="750" fill="#192d25">Group Meeting PPT</text>
+  <g fill="white" stroke="#176348" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+    <path d="M843 49h57l20 20v93h-77z"/>
+    <path d="M900 49v20h20M861 90h40m-40 16h31m-31 30h18" fill="none"/>
+    <path d="M935 107h34m-10-10 10 10-10 10" fill="none"/>
+    <rect x="984" y="59" width="154" height="97" rx="8"/>
+    <path d="M1002 79h53M1002 129v-34m0 34h119" fill="none"/>
+    <path d="M1008 124c24-8 37-20 53-21 15-1 24 9 35-1l22-14" fill="none"/>
+    <path d="M1008 125c17-3 29-9 47-10 18-1 29 3 46-5l17-7" fill="none" stroke="#7d9e8e"/>
+    <path d="M1005 171h62m12 0h35" fill="none" stroke="#7d9e8e"/>
+  </g>
+</svg>

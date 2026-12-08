@@ -1,24 +1,29 @@
-# Group Meeting PPT
+# ![Group Meeting PPT](assets/readme/hero.svg)
 
-[![Release v0.1.3](https://img.shields.io/badge/version-v0.1.3-blue)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.3)
+**Turn research materials into editable PowerPoint slides with traceable sources.** Use DeepSeek Harness (DSH) to review and approve findings. DSH records their source locations in the exported speaker notes.
 
-[简体中文](README.md)
+[![Release v0.1.3](https://img.shields.io/badge/version-v0.1.3-176348)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.3)
+[![MIT license](https://img.shields.io/badge/license-MIT-51655b)](LICENSE)
+· [简体中文](README.md)
 
-**Turn research materials into editable PowerPoint slides for lab meetings.** In DeepSeek Harness (DSH), review AI-organized findings against the original sources and choose what goes into your presentation. The exported PPTX records source locations in the speaker notes.
-
-[Watch the demo](#demo) · [Install the DSH workbench](#install-the-dsh-workbench) · [Try the examples](#example-decks) · [Python, Tkinter, and agent skill](#other-ways-to-work) · [Project architecture](#project-architecture)
+[Watch the demo](#demo) · [Install the DSH workbench](#install-the-dsh-workbench) · [Try the examples](#example-decks) · [Project architecture](#project-architecture) · [Other ways to work](#other-ways-to-work)
 
 ## Demo
 
-In 34 seconds, the demo traces a finding to a Word paragraph, confirms what to include, edits slide 4, saves those edits, and generates a draft with a new layout. It uses fictional block-bridge materials and a prepared outline.
+In 34 seconds, trace a finding back to Word, approve it, edit slide 4, and export an editable deck.
 
 https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
-[Watch in PR #5](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
+The demo uses fictional block-bridge materials and prepared findings. [Watch in PR #5](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
 
 ## Install the DSH workbench
 
-Install DSH Web and Python. Extract the `v0.1.3` source ZIP, which includes both DSH examples, and run these commands in PowerShell from the repository root. The examples are also available as a separate bundle. [Windows installation guide](plugins/dsh-workbench/README.md#本机安装) · [Download the v0.1.3 source ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.3.zip) · [Download the DSH example bundle](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.3/group-meeting-ppt-dsh-demos-v0.1.3.zip)
+**[Windows installation guide](plugins/dsh-workbench/README.md#本机安装)** · [Download the v0.1.3 source ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.3.zip) · [Download the DSH example bundle](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.3/group-meeting-ppt-dsh-demos-v0.1.3.zip)
+
+Install DSH Web and Python, then load the plugin from the extracted source folder. Choose **组会 PPT 工作台** (Group Meeting PPT) in the DSH sidebar. Both examples come with the source ZIP and are available as a separate bundle.
+
+<details>
+<summary>Show PowerShell installation commands</summary>
 
 ```powershell
 python -m pip install -r plugins/dsh-workbench/requirements.txt
@@ -28,52 +33,33 @@ dsh plugin --profile web add "link:$bundle"
 dsh web --host 127.0.0.1
 ```
 
-Open the URL printed by DSH and select **组会 PPT 工作台** (Group Meeting PPT) in the sidebar.
+Open the URL printed by DSH. The [setup guide](plugins/dsh-workbench/README.md#准备环境) covers the local file picker, PDF previews, and the template and model needed to start from source materials.
 
-<img src="examples/dsh-block-bridge/dsh-preview.png" width="720" alt="The DSH workbench shows confirmed findings on the left and the fourth slide of the block-bridge example on the right">
-
-### Workbench highlights
-
-- **Trace the evidence.** Import Word documents, PDFs, notes, and images. Check the original paragraph, table cell, or PDF page. The exported deck records source locations in the speaker notes.
-- **Choose what goes into the deck.** Use your configured DSH model to organize the material. Review, edit, reorder, and confirm the findings. The draft follows the order you approve.
-- **Use your own meeting template.** Provide a compatible local PPTX template and choose a layout for each slide. You can export a draft with its edits before regenerating it with a different layout. [Template requirements](plugins/dsh-workbench/README.md#准备环境)
-- **Keep objects editable.** Adjust text on the canvas. On supported slides, import native charts, tables, or diagrams from an existing deck and edit them in PowerPoint after export.
-
-Original image pixels are used for local previews. If you use an online model, the configured provider receives evidence excerpts, relative file paths and locations within sources, image indexes, outline items, and questions and answers. [Workflow, data handling, and troubleshooting](plugins/dsh-workbench/README.md)
+</details>
 
 ### Example decks
 
-- **Block bridge · four-slide starter.** Choose **打开 PPT 初稿** (Open PPT draft), make an edit, then choose **导出可编辑 PPT** (Export editable PowerPoint). You can try this without setting up a model. [Download the starter](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-block-bridge/block-bridge-starter.pptx) · [Example guide](examples/dsh-block-bridge/README.md)
-- **Materials lab meeting · synthetic tensile data.** See a meeting deck that goes from test conditions and stress–strain curves to conclusions and next steps. [Download the starter](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-materials-report/tensile-weekly-starter.pptx) · [See the case study](examples/dsh-materials-report/README.md)
+**Start here · Block bridge.** Choose **打开 PPT 初稿** (Open PPT draft), edit some text in the four-slide starter, then choose **导出可编辑 PPT** (Export editable PowerPoint). You can do this without configuring a model. [Download the starter](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-block-bridge/block-bridge-starter.pptx) · [Example guide](examples/dsh-block-bridge/README.md)
 
-<a href="examples/dsh-materials-report/README.md"><img src="examples/dsh-materials-report/overview.png" width="720" alt="A preview of several slides from the synthetic tensile-test report, showing test conditions, results, conclusions, and next steps"></a>
+<img src="examples/dsh-block-bridge/dsh-preview.png" width="900" alt="The DSH workbench shows confirmed findings on the left and the fourth block-bridge slide on the right.">
+
+**See the output · Synthetic tensile tests.** A four-slide lab report covers the test setup, stress–strain curves, conclusions, and next steps. [Download the starter](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-materials-report/tensile-weekly-starter.pptx) · [See the case study](examples/dsh-materials-report/README.md)
+
+<a href="examples/dsh-materials-report/README.md"><img src="examples/dsh-materials-report/overview.png" width="900" alt="Four pages from the synthetic tensile-test report covering progress, results, open questions, and next steps."></a>
+
+### Workbench highlights
+
+- **Check the original source.** Inspect a Word paragraph, table cell, PDF page, or lab note. Add missing text from scanned pages by hand. Source locations go in the speaker notes.
+- **Approve what goes into the deck.** The configured model organizes evidence. Edit, reorder, and approve the findings. The draft follows your approved order.
+- **Use a template and keep editing.** Choose a layout for each slide from a compatible local PPTX template. Export your edits before regenerating. On supported slides, native charts, tables, and diagrams stay editable after export. [Template requirements](plugins/dsh-workbench/README.md#准备环境)
+
+When you run AI review with an online model, the configured provider receives text evidence, relative file paths and source locations, image indexes, findings, and questions and answers. Original image pixels are used for local previews. [Workflow, data handling, and troubleshooting](plugins/dsh-workbench/README.md)
 
 ## Project architecture
 
-```mermaid
----
-config:
-  flowchart:
-    diagramPadding: 12
-    nodeSpacing: 20
-    rankSpacing: 26
----
-flowchart TB
-    accTitle: Group Meeting PPT project architecture
-    accDescr: DSH prepares findings from local materials for human review and exports an editable PPTX. The Python CLI, Tkinter and agent skill share a separate generator that takes a YAML outline.
-    subgraph Standalone["Standalone tools"]
-        outline["YAML outline and theme"] --> generator["Python generator"]
-    end
-    subgraph DSH["DSH workbench"]
-        materials["Word, PDF, notes, images"] --> evidence["Parse and review with AI"]
-        evidence --> review["Approve and select layouts"]
-        review --> edit["Use PPTX template and edit"]
-    end
-    edit --> deck["Editable PPTX"]
-    generator --> deck
-```
+![DSH takes Word documents, PDFs, notes, and images through AI review, human approval, layout and editing to editable PPTX. The standalone Python tools generate PPTX from a YAML outline and theme.](assets/readme/architecture.en.svg)
 
-DSH sends text evidence to the configured model and records source locations in the speaker notes. The CLI, Tkinter and the agent skill share the standalone Python generator. [DSH workbench source](plugins/dsh-workbench/) · [Python generator source](scripts/generate_ppt.py)
+[DSH workbench source](plugins/dsh-workbench/) · [Python generator source](scripts/generate_ppt.py)
 
 ## Other ways to work
 
