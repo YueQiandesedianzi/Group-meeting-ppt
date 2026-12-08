@@ -8,13 +8,13 @@ Synthetic polymer tensile-testing example with source notes, a plot, and a four-
 
 ## 文件下载
 
-示例随 `main` 分支提供。可[下载当前源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/heads/main.zip)，或分别获取以下文件。
+本示例随 `v0.1.3` 提供。可[下载 v0.1.3 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.3.zip)、[下载 DSH 示例包](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.3/group-meeting-ppt-dsh-demos-v0.1.3.zip)，或按下表单独获取文件。
 
 | 文件 | 用途 |
 | --- | --- |
-| [下载 4 页 DSH 初稿](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/main/examples/dsh-materials-report/tensile-weekly-starter.pptx) | 从本周进展、关键结果、待核问题和下一步四页开始练习编辑。 |
-| [查看模拟拉伸曲线](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/main/examples/dsh-materials-report/materials/01-tensile-curves.png) · [下载周报原文](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/main/examples/dsh-materials-report/materials/02-weekly-notes.md) | 将两个文件按原文件名保存到同一个 `materials` 目录，以便直接导入。 |
-| [下载演示模板](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/main/examples/dsh-block-bridge/group-meeting.pptx) | 与积木桥示例共用的 DSH 模板，从材料重新生成 PPTX 时使用。 |
+| [下载 4 页 DSH 初稿](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-materials-report/tensile-weekly-starter.pptx) | 从本周进展、关键结果、待核问题和下一步四页开始练习编辑。 |
+| [查看模拟拉伸曲线](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-materials-report/materials/01-tensile-curves.png) · [下载周报原文](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-materials-report/materials/02-weekly-notes.md) | 将两个文件按原文件名保存到同一个 `materials` 目录，以便直接导入。 |
+| [下载演示模板](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-block-bridge/group-meeting.pptx) | 与积木桥示例共用的 DSH 模板，从材料重新生成 PPTX 时使用。 |
 
 ## 在本机练习编辑与导出
 

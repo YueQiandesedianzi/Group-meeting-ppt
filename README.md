@@ -1,6 +1,6 @@
 # Group Meeting PPT
 
-[![版本 v0.1.2](https://img.shields.io/badge/version-v0.1.2-blue)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.2)
+[![版本 v0.1.3](https://img.shields.io/badge/version-v0.1.3-blue)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.3)
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
 简体中文 · [English](README.en.md)
@@ -21,7 +21,7 @@ https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
 ## 用 DSH 从原始材料开始
 
-在本机准备 DeepSeek Harness（DSH）Web 和 Python。克隆 `main` 或解压当前源码包，加载插件后从 DSH 侧栏打开「组会 PPT 工作台」。当前源码包包含本页的 DSH 示例。[Windows 安装说明](plugins/dsh-workbench/README.md#本机安装) · [下载 main 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/heads/main.zip)
+在本机准备 DeepSeek Harness（DSH）Web 和 Python。解压 `v0.1.3` 源码包，加载插件后从 DSH 侧栏打开「组会 PPT 工作台」。源码包包含两套示例，也可单独下载示例包。[Windows 安装说明](plugins/dsh-workbench/README.md#本机安装) · [下载 v0.1.3 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.3.zip) · [下载 DSH 示例包](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.3/group-meeting-ppt-dsh-demos-v0.1.3.zip)
 
 <img src="examples/dsh-block-bridge/dsh-preview.png" width="720" alt="DSH 工作台左侧列出已确认的要点，右侧预览积木桥示例的第 4 页版式">
 
@@ -36,8 +36,8 @@ https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
 ### 试用示例
 
-- **积木桥 · 4 页样稿。** 在工作台点「打开 PPT 初稿」，直接改字、调整格式并导出。无需配置模型。[下载样稿](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/main/examples/dsh-block-bridge/block-bridge-starter.pptx) · [试用指南](examples/dsh-block-bridge/README.md)
-- **材料组会 · 合成拉伸实验。** 查看从实验条件、应力–应变曲线到结论与下一步的汇报示例。[查看案例](examples/dsh-materials-report/README.md)
+- **积木桥 · 4 页样稿。** 在工作台点「打开 PPT 初稿」，直接改字、调整格式并导出。无需配置模型。[下载样稿](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-block-bridge/block-bridge-starter.pptx) · [试用指南](examples/dsh-block-bridge/README.md)
+- **材料组会 · 合成拉伸实验。** 查看从实验条件、应力–应变曲线到结论与下一步的汇报示例。[下载样稿](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-materials-report/tensile-weekly-starter.pptx) · [查看案例](examples/dsh-materials-report/README.md)
 
 <a href="examples/dsh-materials-report/README.md"><img src="examples/dsh-materials-report/overview.png" width="720" alt="多页材料组会汇报预览，展示合成拉伸实验的条件、曲线、结论和下一步"></a>
 
@@ -45,7 +45,7 @@ https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
 ### 用 Python 生成第一份 PPT
 
-已有结构化提纲时，可用 Python 直接生成 PPTX。解压源码包后，在项目根目录打开 PowerShell。以下命令已在 Windows 和 Python 3.13 上验证。[下载 v0.1.2 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.2.zip)
+已有结构化提纲时，可用 Python 直接生成 PPTX。解压源码包后，在项目根目录打开 PowerShell。以下命令已在 Windows 和 Python 3.13 上验证。[下载 v0.1.3 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.3.zip)
 
 ```powershell
 python -m venv .venv
@@ -53,7 +53,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts/generate_ppt.py assets/demo_brief.yaml -o out/demo.pptx --template lab
 ```
 
-在 PowerPoint 中打开 `out/demo.pptx`。要生成自己的汇报，复制示例提纲，替换文字与配图，再将命令里的输入路径改为新提纲。[示例提纲](assets/demo_brief.yaml) · [下载 Python 生成的 12 页示例 PPTX](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.2/group-meeting-ppt-demo-12-slides.pptx) · [版式与字段](references/layout-library.md)
+在 PowerPoint 中打开 `out/demo.pptx`。要生成自己的汇报，复制示例提纲，替换文字与配图，再将命令里的输入路径改为新提纲。[示例提纲](assets/demo_brief.yaml) · [下载 Python 生成的 12 页示例 PPTX](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.3/group-meeting-ppt-demo-12-slides.pptx) · [版式与字段](references/layout-library.md)
 
 用 `--history-dir` 保存历史快照，用 `--slide N` 重建现有 PPT 的指定页。[命令行用法](SKILL.md)
 
@@ -78,6 +78,6 @@ node --test plugins/dsh-workbench/tests/review.test.js
 
 反馈时请提供操作系统、DSH 或 Python 版本、复现步骤和必要的报错。需要附材料时，请使用脱敏后的最小示例。[提交 Issue](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues)
 
-[v0.1.2 发布页](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.2) · [更新记录](CHANGELOG.md) · [MIT 许可](LICENSE)
+[v0.1.3 发布页](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.3) · [更新记录](CHANGELOG.md) · [MIT 许可](LICENSE)
 
 感谢玻尔（Bohrium）为调试与验证提供模型服务，以及 python-pptx、PyYAML、Pillow、lxml、NumPy 和 Matplotlib 等开源项目。

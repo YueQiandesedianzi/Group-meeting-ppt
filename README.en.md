@@ -1,6 +1,8 @@
 # Group Meeting PPT
 
-[简体中文](README.md) · [v0.1.2 release](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.2)
+[![Release v0.1.3](https://img.shields.io/badge/version-v0.1.3-blue)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.3)
+
+[简体中文](README.md)
 
 **Turn research materials into editable PowerPoint slides for lab meetings.** In DeepSeek Harness (DSH), review AI-organized findings against the original sources and choose what goes into your presentation. The exported PPTX records source locations in the speaker notes.
 
@@ -16,7 +18,7 @@ https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
 ## Install the DSH workbench
 
-Install DSH Web and Python. Clone `main` or extract the current source ZIP, which includes the DSH examples on this page. Run these commands in PowerShell from the repository root. [Download the main source ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/heads/main.zip) · [Windows installation guide](plugins/dsh-workbench/README.md#本机安装)
+Install DSH Web and Python. Extract the `v0.1.3` source ZIP, which includes both DSH examples, and run these commands in PowerShell from the repository root. The examples are also available as a separate bundle. [Windows installation guide](plugins/dsh-workbench/README.md#本机安装) · [Download the v0.1.3 source ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.3.zip) · [Download the DSH example bundle](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.3/group-meeting-ppt-dsh-demos-v0.1.3.zip)
 
 ```powershell
 python -m pip install -r plugins/dsh-workbench/requirements.txt
@@ -41,8 +43,8 @@ Original image pixels are used for local previews. If you use an online model, t
 
 ### Example decks
 
-- **Block bridge · four-slide starter.** Choose **打开 PPT 初稿** (Open PPT draft), make an edit, then choose **导出可编辑 PPT** (Export editable PowerPoint). You can try this without setting up a model. [Download the starter](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/main/examples/dsh-block-bridge/block-bridge-starter.pptx) · [Example guide](examples/dsh-block-bridge/README.md)
-- **Materials lab meeting · synthetic tensile data.** See a meeting deck that goes from test conditions and stress–strain curves to conclusions and next steps. [See the case study](examples/dsh-materials-report/README.md)
+- **Block bridge · four-slide starter.** Choose **打开 PPT 初稿** (Open PPT draft), make an edit, then choose **导出可编辑 PPT** (Export editable PowerPoint). You can try this without setting up a model. [Download the starter](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-block-bridge/block-bridge-starter.pptx) · [Example guide](examples/dsh-block-bridge/README.md)
+- **Materials lab meeting · synthetic tensile data.** See a meeting deck that goes from test conditions and stress–strain curves to conclusions and next steps. [Download the starter](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-materials-report/tensile-weekly-starter.pptx) · [See the case study](examples/dsh-materials-report/README.md)
 
 <a href="examples/dsh-materials-report/README.md"><img src="examples/dsh-materials-report/overview.png" width="720" alt="A preview of several slides from the synthetic tensile-test report, showing test conditions, results, conclusions, and next steps"></a>
 
@@ -50,7 +52,7 @@ Original image pixels are used for local previews. If you use an online model, t
 
 ### Generate from an outline with Python
 
-If you already have a structured outline, the Python generator can turn it into a deck. Open PowerShell in the extracted source directory. These commands were tested on Windows with Python 3.13. [Download the v0.1.2 source ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.2.zip)
+If you already have a structured outline, the Python generator can turn it into a deck. Open PowerShell in the extracted source directory. These commands were tested on Windows with Python 3.13. [Download the v0.1.3 source ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.3.zip)
 
 ```powershell
 python -m venv .venv
@@ -58,7 +60,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts/generate_ppt.py assets/demo_brief.yaml -o out/demo.pptx --template lab
 ```
 
-Open `out/demo.pptx` in PowerPoint. To make your own deck, copy the [example outline](assets/demo_brief.yaml) and replace its text and images. [Download the 12-slide Python example](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.2/group-meeting-ppt-demo-12-slides.pptx) · [Layouts and fields](references/layout-library.md)
+Open `out/demo.pptx` in PowerPoint. To make your own deck, copy the [example outline](assets/demo_brief.yaml) and replace its text and images. [Download the 12-slide Python example](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.3/group-meeting-ppt-demo-12-slides.pptx) · [Layouts and fields](references/layout-library.md)
 
 Use `--history-dir` to keep snapshots and `--slide N` to rebuild a single slide in an existing deck. [Command-line options](SKILL.md)
 
@@ -71,4 +73,4 @@ Use `--history-dir` to keep snapshots and `--slide N` to rebuild a single slide 
 
 Report issues with your OS, DSH or Python version, and steps to reproduce. If you attach source material, use a small anonymized example. [Open an issue](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues)
 
-[v0.1.2 release](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.2) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
+[v0.1.3 release](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.3) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)

@@ -1,10 +1,10 @@
 # 更新记录
 
-## 开发中
+## [v0.1.3](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.3)
 
 - 中英文首页展示 DSH 工作台截图和实际导出的汇报样例，更早提供 DSH、Python 和 Agent Skill 入口。
 - 新增模拟拉伸实验周报，提供原始记录、对比曲线、可编辑 PPTX 和四页预览。
-- DSH 快速开始链接到包含示例的当前源码。Python 快速开始提供正式版源码和 12 页 PPTX。
+- 发布版源码和 DSH 示例包均包含积木桥与模拟拉伸实验两套案例。另附 Python 生成的 12 页示例 PPTX。
 
 ## [v0.1.2](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.2)
 
