@@ -9,7 +9,7 @@
 
 *Trace source evidence, approve findings, and export editable PowerPoint slides for lab meetings.*
 
-[观看演示](#演示视频) · [安装 DSH 工作台](#用-dsh-从原始材料开始) · [试用示例](#试用示例) · [Python、Tkinter 与 Agent Skill](#其他使用方式)
+[观看演示](#演示视频) · [安装 DSH 工作台](#用-dsh-从原始材料开始) · [试用示例](#试用示例) · [Python、Tkinter 与 Agent Skill](#其他使用方式) · [项目架构](#项目架构)
 
 ## 演示视频
 
@@ -40,6 +40,33 @@ https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 - **材料组会 · 合成拉伸实验。** 查看从实验条件、应力–应变曲线到结论与下一步的汇报示例。[下载样稿](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-materials-report/tensile-weekly-starter.pptx) · [查看案例](examples/dsh-materials-report/README.md)
 
 <a href="examples/dsh-materials-report/README.md"><img src="examples/dsh-materials-report/overview.png" width="720" alt="多页材料组会汇报预览，展示合成拉伸实验的条件、曲线、结论和下一步"></a>
+
+## 项目架构
+
+```mermaid
+---
+config:
+  flowchart:
+    diagramPadding: 12
+    nodeSpacing: 20
+    rankSpacing: 26
+---
+flowchart TB
+    accTitle: Group Meeting PPT 项目架构
+    accDescr: DSH 从本机材料整理要点，经人工确认后生成可编辑 PPTX。Python、Tkinter 和 Agent Skill 共用独立生成器，从 YAML 提纲生成 PPTX。
+    subgraph Standalone["独立生成"]
+        outline["YAML 提纲与主题"] --> generator["Python 生成器"]
+    end
+    subgraph DSH["DSH 工作台"]
+        materials["Word、PDF、笔记、图片"] --> evidence["解析与 AI 梳理"]
+        evidence --> review["人工确认与选版"]
+        review --> edit["套用 PPTX 模板并微调"]
+    end
+    edit --> deck["可编辑 PPTX"]
+    generator --> deck
+```
+
+DSH 调用配置的模型梳理文字证据，生成的 PPTX 在演讲者备注里保留来源位置。命令行、Tkinter 和 Agent Skill 共用独立的 Python 生成器。[DSH 工作台源码](plugins/dsh-workbench/) · [Python 生成器源码](scripts/generate_ppt.py)
 
 ## 其他使用方式
 

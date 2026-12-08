@@ -6,7 +6,7 @@
 
 **Turn research materials into editable PowerPoint slides for lab meetings.** In DeepSeek Harness (DSH), review AI-organized findings against the original sources and choose what goes into your presentation. The exported PPTX records source locations in the speaker notes.
 
-[Watch the demo](#demo) · [Install the DSH workbench](#install-the-dsh-workbench) · [Try the examples](#example-decks) · [Python, Tkinter, and agent skill](#other-ways-to-work)
+[Watch the demo](#demo) · [Install the DSH workbench](#install-the-dsh-workbench) · [Try the examples](#example-decks) · [Python, Tkinter, and agent skill](#other-ways-to-work) · [Project architecture](#project-architecture)
 
 ## Demo
 
@@ -47,6 +47,33 @@ Original image pixels are used for local previews. If you use an online model, t
 - **Materials lab meeting · synthetic tensile data.** See a meeting deck that goes from test conditions and stress–strain curves to conclusions and next steps. [Download the starter](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-materials-report/tensile-weekly-starter.pptx) · [See the case study](examples/dsh-materials-report/README.md)
 
 <a href="examples/dsh-materials-report/README.md"><img src="examples/dsh-materials-report/overview.png" width="720" alt="A preview of several slides from the synthetic tensile-test report, showing test conditions, results, conclusions, and next steps"></a>
+
+## Project architecture
+
+```mermaid
+---
+config:
+  flowchart:
+    diagramPadding: 12
+    nodeSpacing: 20
+    rankSpacing: 26
+---
+flowchart TB
+    accTitle: Group Meeting PPT project architecture
+    accDescr: DSH prepares findings from local materials for human review and exports an editable PPTX. The Python CLI, Tkinter and agent skill share a separate generator that takes a YAML outline.
+    subgraph Standalone["Standalone tools"]
+        outline["YAML outline and theme"] --> generator["Python generator"]
+    end
+    subgraph DSH["DSH workbench"]
+        materials["Word, PDF, notes, images"] --> evidence["Parse and review with AI"]
+        evidence --> review["Approve and select layouts"]
+        review --> edit["Use PPTX template and edit"]
+    end
+    edit --> deck["Editable PPTX"]
+    generator --> deck
+```
+
+DSH sends text evidence to the configured model and records source locations in the speaker notes. The CLI, Tkinter and the agent skill share the standalone Python generator. [DSH workbench source](plugins/dsh-workbench/) · [Python generator source](scripts/generate_ppt.py)
 
 ## Other ways to work
 
