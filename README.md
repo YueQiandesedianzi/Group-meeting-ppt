@@ -6,13 +6,22 @@
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-51655b)](LICENSE)
 · [English](README.en.md)
 
-[观看演示](#演示视频) · [安装 DSH 工作台](#用-dsh-从原始材料开始) · [试用示例](#试用示例) · [项目架构](#项目架构) · [其他使用方式](#其他使用方式)
+[观看演示](#演示视频) · [安装 DSH 工作台](#用-dsh-从原始材料开始) · [开始体验](#试用示例) · [项目架构](#项目架构) · [其他使用方式](#其他使用方式)
 
 ## 演示视频
 
 这段 34 秒的积木桥演示展示如何回查 Word 原文、确认要点、微调第 4 页，再导出可编辑 PPTX。
 
+<a href="https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4"><img src="assets/readme/dsh-demo-cover.png" width="900" alt="播放 DSH 演示，封面显示积木桥样稿的要点和版式预览"></a>
+
+**[开始体验](#试用示例)** · [下载 4 页体验样稿](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/block-bridge-starter.pptx)
+
+<details>
+<summary>在本页播放 · 34 秒</summary>
+
 https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
+
+</details>
 
 演示采用虚构材料和预设梳理结果。[在 PR #5 中观看](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
 

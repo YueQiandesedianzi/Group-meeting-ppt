@@ -1,29 +1,57 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="428" viewBox="0 0 1200 428" role="img" aria-labelledby="title desc">
-  <title id="title">Project architecture</title>
-  <desc id="desc">The DSH workbench reviews source materials and exports an editable PPTX. The standalone tools use a YAML outline and a Python generator.</desc>
-  <rect width="1200" height="428" rx="22" fill="#edf7f1"/>
-  <g font-family="system-ui, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif" fill="#192d25">
-    <text x="30" y="55" font-size="42" font-weight="700" fill="#176348">DSH workbench</text>
-    <rect x="30" y="75" width="330" height="108" rx="13" fill="white" stroke="#c5dacf" stroke-width="2"/>
-    <text x="195" y="121" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">Word, PDF</text>
-    <text x="195" y="164" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">Notes, images</text>
-    <rect x="412" y="75" width="365" height="108" rx="13" fill="#176348" stroke="#c5dacf" stroke-width="2"/>
-    <text x="594.5" y="121" text-anchor="middle" font-size="43" font-weight="600" fill="white">Review findings</text>
-    <text x="594.5" y="164" text-anchor="middle" font-size="43" font-weight="600" fill="white">Build and edit</text>
-    <rect x="856" y="75" width="300" height="108" rx="13" fill="white" stroke="#c5dacf" stroke-width="2"/>
-    <text x="1006" y="121" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">Editable</text>
-    <text x="1006" y="164" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">PPTX</text>
-    <path d="M372 129h27m-11-11 11 11-11 11M793 129h44m-11-11 11 11-11 11" fill="none" stroke="#176348" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-    <text x="30" y="246" font-size="42" font-weight="700" fill="#51655b">Python CLI · Tkinter · Agent Skill</text>
-    <rect x="30" y="266" width="330" height="108" rx="13" fill="white" stroke="#c5dacf" stroke-width="2"/>
-    <text x="195" y="312" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">YAML outline</text>
-    <text x="195" y="355" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">and theme</text>
-    <rect x="412" y="266" width="365" height="108" rx="13" fill="white" stroke="#c5dacf" stroke-width="2"/>
-    <text x="594.5" y="312" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">Python</text>
-    <text x="594.5" y="355" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">generator</text>
-    <rect x="856" y="266" width="300" height="108" rx="13" fill="white" stroke="#c5dacf" stroke-width="2"/>
-    <text x="1006" y="312" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">Editable</text>
-    <text x="1006" y="355" text-anchor="middle" font-size="43" font-weight="600" fill="#192d25">PPTX</text>
-    <path d="M372 320h27m-11-11 11 11-11 11M793 320h44m-11-11 11 11-11 11" fill="none" stroke="#51655b" stroke-width="4" stroke-linecap="round" stroke-linejoin="round"/>
-  </g>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="612" viewBox="0 0 900 612" role="img" aria-labelledby="title desc">
+<title id="title">Project architecture</title>
+<desc id="desc">DSH uses source materials, AI review, human approval, and template-based editing. The standalone Python generator takes a YAML outline and a theme. Both workflows export editable PPTX.</desc>
+<rect x="1" y="1" width="898" height="610" rx="23" fill="#fff" stroke="#d7e3dc" stroke-width="2"/>
+<g id="lanes">
+<rect x="553" y="33" width="315" height="405" rx="17" fill="#f3f6f4"/>
+<rect x="107" y="261" width="411" height="83" rx="13" fill="#e9f5ee"/>
+</g>
+<g id="connections" fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="3.2">
+<path d="M68 126v317a28 28 0 0 0 28 28h354v28m-7-8 7 8 7-8" stroke="#92b7a4"/>
+<path d="M711 438v5a28 28 0 0 1-28 28H450 M590 200v35m-6-7 6 7 6-7" stroke="#9cad9f"/>
+</g>
+<g font-family="system-ui, Segoe UI, PingFang SC, Microsoft YaHei, sans-serif">
+<g id="dsh-workbench"><text x="42" y="73" font-size="40" font-weight="750" fill="#176348" text-anchor="start">DSH workbench</text>
+<g transform="translate(68 126)" aria-hidden="true">
+<circle r="23" fill="#eff7f2" stroke="#cce2d4" stroke-width="2"/>
+<g fill="none" stroke="#176348" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M-11-11H2l8 8v15h-21z M2-11v8h8 M-6 3h10 M-6 8h8"/></g>
+</g>
+<text x="124" y="133" font-size="36" font-weight="740" fill="#182c24" text-anchor="start">Import sources</text>
+<text x="124" y="162" font-size="27" font-weight="500" fill="#4c6259" text-anchor="start">Word, PDFs, notes, images</text>
+<g transform="translate(68 211)" aria-hidden="true">
+<circle r="23" fill="#eff7f2" stroke="#cce2d4" stroke-width="2"/>
+<g fill="none" stroke="#176348" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="M-11-8h18 M-11-1h13 M-11 6h10 M7 6v8 M3 10h8"/></g>
+</g>
+<text x="124" y="218" font-size="36" font-weight="740" fill="#182c24" text-anchor="start">AI review</text>
+<text x="124" y="247" font-size="27" font-weight="500" fill="#4c6259" text-anchor="start">Draft findings with sources</text>
+<g transform="translate(68 296)" aria-hidden="true">
+<circle r="23" fill="#176348" stroke="#176348" stroke-width="2"/>
+<g fill="none" stroke="white" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><path d="m-10 0 7 7 13-14"/></g>
+</g>
+<text x="124" y="303" font-size="36" font-weight="740" fill="#176348" text-anchor="start">Human approval</text>
+<text x="124" y="332" font-size="27" font-weight="500" fill="#4c6259" text-anchor="start">Select verified findings</text>
+<g transform="translate(68 381)" aria-hidden="true">
+<circle r="23" fill="#eff7f2" stroke="#cce2d4" stroke-width="2"/>
+<g fill="none" stroke="#176348" stroke-width="2.35" stroke-linecap="round" stroke-linejoin="round"><rect x="-12" y="-9" width="24" height="18" rx="2"/><path d="M1-9V9 M-8-4h5 M-8 1h5"/></g>
+</g>
+<text x="124" y="388" font-size="36" font-weight="740" fill="#182c24" text-anchor="start">Layout &amp; edit</text>
+<text x="124" y="417" font-size="27" font-weight="500" fill="#4c6259" text-anchor="start">Use a local PPTX template</text>
+</g>
+<g id="outline-workflow">
+<text x="578" y="80" font-size="31" font-weight="720" fill="#182c24" text-anchor="start">Outline workflow</text>
+<path d="M578 101h264" stroke="#d2ddd5" stroke-width="2"/>
+<text x="579" y="151" font-size="32" font-weight="650" fill="#182c24" text-anchor="start">YAML outline</text>
+<text x="579" y="185" font-size="29" font-weight="540" fill="#4c6259" text-anchor="start">and theme</text>
+<text x="579" y="289" font-size="30" font-weight="730" fill="#182c24" text-anchor="start">Python generator</text>
+<text x="579" y="337" font-size="27" font-weight="500" fill="#4c6259" text-anchor="start">CLI · Tkinter</text>
+<text x="579" y="370" font-size="27" font-weight="500" fill="#4c6259" text-anchor="start">Agent Skill</text>
+</g>
+<g id="editable-output">
+<rect x="232" y="502" width="436" height="76" rx="14" fill="#154e3c"/>
+<g transform="translate(280 540)" aria-hidden="true" fill="none" stroke="white" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+<rect x="-16" y="-13" width="33" height="24" rx="3"/><path d="M-10-6h21 M-10 1h13 M-11 16h25"/>
+</g>
+<text x="470" y="553" font-size="39" font-weight="730" fill="white" text-anchor="middle">Editable PPTX</text>
+</g>
+</g>
 </svg>

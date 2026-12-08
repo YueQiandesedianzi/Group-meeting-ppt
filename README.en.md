@@ -6,13 +6,22 @@
 [![MIT license](https://img.shields.io/badge/license-MIT-51655b)](LICENSE)
 · [简体中文](README.md)
 
-[Watch the demo](#demo) · [Install the DSH workbench](#install-the-dsh-workbench) · [Try the examples](#example-decks) · [Project architecture](#project-architecture) · [Other ways to work](#other-ways-to-work)
+[Watch the demo](#demo) · [Install the DSH workbench](#install-the-dsh-workbench) · [Try DSH](#example-decks) · [Project architecture](#project-architecture) · [Other ways to work](#other-ways-to-work)
 
 ## Demo
 
 In 34 seconds, trace a finding back to Word, approve it, edit slide 4, and export an editable deck.
 
+<a href="https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4"><img src="assets/readme/dsh-demo-cover.png" width="900" alt="Watch the DSH workbench demo. The cover shows the findings and slide preview for the block-bridge example."></a>
+
+**[Try DSH](#example-decks)** · [Download the four-slide starter](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/block-bridge-starter.pptx)
+
+<details>
+<summary>Play on this page · 34 seconds</summary>
+
 https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
+
+</details>
 
 The demo uses fictional block-bridge materials and prepared findings. [Watch in PR #5](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
 
