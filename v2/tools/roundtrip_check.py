@@ -8,6 +8,8 @@ Windows 无 PowerPoint 时使用 DSH 自带的 LibreOffice Kit 作为客户端�
 import argparse
 import json
 import os
+from pathlib import Path
+import shutil
 import subprocess
 import sys
 # Windows GBK 控制台下打印中文会乱码；统一把标准输出/错误切到 UTF-8（可重定向）。
@@ -20,13 +22,35 @@ for _stream in (sys.stdout, sys.stderr):
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import pptx_inspect as pi  # noqa: E402
+from report_paths import report_path  # noqa: E402
 
-DEFAULT_NODE = r"D:\DSH\resources\runtime\primary-runtime\dependencies\node\bin\node.exe"
-DEFAULT_CLI = (r"D:\DSH\resources\app.asar.unpacked\dsh\node_modules"
-               r"\@deepseek-ai\libreoffice-kit\lib\cli.js")
+def converter_paths(node, cli):
+    resources = os.environ.get("DSH_RESOURCES_DIR")
+    if not resources and (launcher := shutil.which("dsh")):
+        resources = next((folder for folder in Path(launcher).resolve().parents
+                          if folder.name.lower() == "resources"), None)
+
+    node = node or os.environ.get("GM_PPT_NODE")
+    cli = cli or os.environ.get("GM_PPT_LOK_CLI")
+    if resources:
+        resources = Path(resources)
+        bundled_node = (resources / "runtime/primary-runtime/dependencies/node/bin"
+                        / ("node.exe" if os.name == "nt" else "node"))
+        bundled_cli = (resources / "app.asar.unpacked/dsh/node_modules"
+                       / "@deepseek-ai/libreoffice-kit/lib/cli.js")
+        if bundled_node.is_file():
+            node = node or str(bundled_node)
+        if bundled_cli.is_file():
+            cli = cli or str(bundled_cli)
+    node = node or shutil.which("node")
+    if not node or not cli:
+        raise RuntimeError("未找到 Node.js 或 LibreOffice Kit CLI。请设定 DSH_RESOURCES_DIR，"
+                           "或通过 --node / --cli（GM_PPT_NODE / GM_PPT_LOK_CLI）指定。")
+    return node, cli
 
 
 def convert(node, cli, source, target, timeout=300):
+    node, cli = converter_paths(node, cli)
     os.makedirs(os.path.dirname(os.path.abspath(target)), exist_ok=True)
     done = subprocess.run([node, cli, "convert", "--input", source, "--output", target],
                           capture_output=True, text=True, encoding="utf-8", timeout=timeout)
@@ -36,6 +60,8 @@ def convert(node, cli, source, target, timeout=300):
         payload = json.loads(done.stdout.strip().splitlines()[-1])
     except (ValueError, IndexError):
         payload = {}
+    if isinstance(payload, dict) and isinstance(payload.get("outputPath"), str):
+        payload["outputPath"] = report_path(payload["outputPath"])
     return payload
 
 
@@ -45,8 +71,8 @@ def main(argv=None):
     parser.add_argument("--converted", help="往返后的文件路径（默认 <input>.roundtrip.pptx）")
     parser.add_argument("--report", help="JSON 报告输出路径")
     parser.add_argument("--client", default="libreoffice-kit", help="往返所用客户端名称")
-    parser.add_argument("--node", default=DEFAULT_NODE)
-    parser.add_argument("--cli", default=DEFAULT_CLI)
+    parser.add_argument("--node", help="Node.js 路径（也可设置 GM_PPT_NODE）")
+    parser.add_argument("--cli", help="LibreOffice Kit CLI 脚本路径（也可设置 GM_PPT_LOK_CLI）")
     parser.add_argument("--reuse", action="store_true", help="复用已存在的 converted 文件")
     args = parser.parse_args(argv)
 
@@ -62,8 +88,8 @@ def main(argv=None):
     report = {
         "client": args.client,
         "client_is_powerpoint": False,
-        "source": source,
-        "converted": converted,
+        "source": report_path(source),
+        "converted": report_path(converted),
         "source_bytes": before["bytes"],
         "converted_bytes": after["bytes"],
         "convert_meta": meta,

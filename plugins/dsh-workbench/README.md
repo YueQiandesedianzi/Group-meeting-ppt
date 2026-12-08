@@ -15,13 +15,13 @@
 
 ### 安装并启动
 
-在仓库根目录运行以下命令。将示例模板路径替换为你的实际路径。
+在仓库根目录运行以下命令。先把本机模板放到 `out/templates/group-meeting.pptx`，或在命令中改用你的模板路径。
 
 ```powershell
 python -m pip install -r plugins/dsh-workbench/requirements.txt
 
 $env:DSH_HOME = Join-Path (Get-Location).Path 'out/dsh-workbench-profile'
-$env:GROUP_MEETING_PPT_TEMPLATE = 'C:\path\to\group-meeting.pptx'
+$env:GROUP_MEETING_PPT_TEMPLATE = Join-Path (Get-Location).Path 'out/templates/group-meeting.pptx'
 $bundle = (Resolve-Path -LiteralPath 'plugins/dsh-workbench').Path
 dsh plugin --profile web add "link:$bundle"
 dsh web --host 127.0.0.1

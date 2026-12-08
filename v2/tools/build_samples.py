@@ -56,7 +56,7 @@ def make_images(assets_dir):
     draw = ImageDraw.Draw(img)
     draw.rounded_rectangle([0, 8, 359, 88], radius=16, fill="#17406D")
     try:
-        font = ImageFont.truetype(r"C:\Windows\Fonts\msyhbd.ttc", 34)
+        font = ImageFont.truetype("msyhbd.ttc", 34)
     except Exception:
         font = ImageFont.load_default()
     draw.text((24, 28), "ACME LAB", font=font, fill="#FFFFFF")
@@ -168,6 +168,8 @@ def decorate_master(prs, logo_png):
 def build_reference(out_path, assets_dir, mapping_path):
     logo, chart1, chart2 = make_images(assets_dir)
     prs = Presentation()
+    prs.core_properties.author = ""
+    prs.core_properties.last_modified_by = ""
     prs.slide_width = Inches(13.333)
     prs.slide_height = Inches(8.333)
     decorate_master(prs, logo)
@@ -179,7 +181,7 @@ def build_reference(out_path, assets_dir, mapping_path):
     title = add_textbox(slide, "课题进展汇报", 1.2, 2.6, 11.0, 1.2, size=40, bold=True, color=PRIMARY)
     set_marker(title, marker("gmppt:page-title:", "cover-title"))
     add_textbox(slide, "ACME LAB 组会 · 2026-11", 1.2, 3.9, 8.0, 0.6, size=18, color=MUTED)
-    add_textbox(slide, "汇报人：张三", 1.2, 4.5, 8.0, 0.6, size=16, color=MUTED)
+    add_textbox(slide, "汇报人：示例成员", 1.2, 4.5, 8.0, 0.6, size=16, color=MUTED)
     report["pages"].append({"index": 1, "use": "cover"})
 
     # 2 正文 + 页级固定元素

@@ -21,6 +21,7 @@ sys.path.insert(0, os.path.join(os.path.dirname(os.path.dirname(os.path.abspath(
 
 import pptx_inspect as pi  # noqa: E402
 import retention_check as retention  # noqa: E402
+from report_paths import report_path  # noqa: E402
 import object_ops as ops  # noqa: E402
 
 from PIL import Image, ImageDraw  # noqa: E402
@@ -110,9 +111,12 @@ def main():
             added.append(list(key))
 
     retention_report = retention.compare(source, target)
+    for operation in (*plan, *results):
+        if "image" in operation:
+            operation["image"] = report_path(operation["image"])
     report = {
-        "source": source,
-        "target": target,
+        "source": report_path(source),
+        "target": report_path(target),
         "plan": plan,
         "results": results,
         "touched_identities": sorted(touched),

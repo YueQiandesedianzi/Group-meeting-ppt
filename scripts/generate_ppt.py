@@ -936,6 +936,8 @@ def build(brief, th, args, base_dir):
         return prs
 
     prs = Presentation()
+    prs.core_properties.author = ""
+    prs.core_properties.last_modified_by = ""
     prs.slide_width = Inches(th.W)
     prs.slide_height = Inches(th.H)
     layout = prs.slide_layouts[6]

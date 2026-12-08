@@ -190,7 +190,7 @@ class RoundTripTests(unittest.TestCase):
         if not os.path.isfile(converted):
             import roundtrip_check as rc
             converted = os.path.join(SAMPLES, "reference-template.roundtrip.pptx")
-            rc.convert(rc.DEFAULT_NODE, rc.DEFAULT_CLI, REFERENCE, converted)
+            rc.convert(None, None, REFERENCE, converted)
         result = retention.compare(REFERENCE, converted)
         self.assertLessEqual(result["totals"].get("identical", 0), 5)
         self.assertGreaterEqual(result["totals"].get("rewritten", 0), 40)
@@ -199,7 +199,7 @@ class RoundTripTests(unittest.TestCase):
         converted = os.path.join(SAMPLES, "tags-sample.roundtrip.pptx")
         if not os.path.isfile(converted):
             import roundtrip_check as rc
-            rc.convert(rc.DEFAULT_NODE, rc.DEFAULT_CLI, TAGS_SAMPLE, converted)
+            rc.convert(None, None, TAGS_SAMPLE, converted)
         report = pi.inspect_pptx(converted)
         tagged = [s for sl in report["slides"] for s in sl["shapes"] if s.get("tags")]
         self.assertEqual(tagged, [], "LibreOffice 保存后不应残留 Tags（代理行为）")

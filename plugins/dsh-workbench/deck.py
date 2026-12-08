@@ -283,7 +283,7 @@ def render(payload):
         sample_presentation = ET.fromstring(source.read(PRESENTATION))
         size = sample_presentation.find("p:sldSz", NS)
         if (size.get("cx"), size.get("cy")) != ("12192000", "6858000"):
-            raise DeckError("组模板尺寸与东华课题组保留模板不一致。")
+            raise DeckError("组会模板尺寸应为 13⅓ × 7½ 英寸（16:9）。")
         reference = original_slides(source, sample_presentation)[3]
         sample = ET.fromstring(source.read(reference))
         layout_part = related_part(source, reference, "slideLayout")
@@ -347,4 +347,4 @@ if __name__ == "__main__":
     except DeckError as error:
         print(json.dumps({"error": str(error)}, ensure_ascii=False))
     except (OSError, BadZipFile, KeyError, TypeError, IndexError, StopIteration, ET.ParseError):
-        print(json.dumps({"error": "组模板结构无法读取，请检查是否为保留的东华课题组 PPTX。"}, ensure_ascii=False))
+        print(json.dumps({"error": "无法读取组会模板，请确认文件格式为 PPTX，并检查第 4 页的标题占位符和演讲者备注。"}, ensure_ascii=False))

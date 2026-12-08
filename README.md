@@ -1,15 +1,15 @@
 # Group Meeting PPT
 
-[![版本 v0.1.0](https://img.shields.io/badge/version-v0.1.0-blue)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.0)
+[![版本 v0.1.1](https://img.shields.io/badge/version-v0.1.1-blue)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.1)
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 ![已验证 Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
-[![输出 PPTX](https://img.shields.io/badge/output-PPTX-D24726)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.0/group-meeting-ppt-demo-12-slides.pptx)
+[![输出 PPTX](https://img.shields.io/badge/output-PPTX-D24726)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.1/group-meeting-ppt-demo-12-slides.pptx)
 
 **把实验记录、图表和提纲整理成可编辑的组会 PowerPoint。**
 
 有原始材料时，在 DeepSeek Harness（DSH）里回查原文、确认要点、逐页选版。已有提纲时，用 Python 或桌面工作台直接生成 PPTX。
 
-[下载 12 页示例 PPTX](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.0/group-meeting-ppt-demo-12-slides.pptx) · [安装 DSH 工作台](plugins/dsh-workbench/README.md#本机安装) · [运行 Python 示例](#用-python-生成第一份-ppt)
+[下载 12 页示例 PPTX](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.1/group-meeting-ppt-demo-12-slides.pptx) · [安装 DSH 工作台](plugins/dsh-workbench/README.md#本机安装) · [运行 Python 示例](#用-python-生成第一份-ppt)
 
 ## 演示视频
 
@@ -44,7 +44,7 @@ https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
 ### 用 Python 生成第一份 PPT
 
-以下命令已在 Windows 和 Python 3.13 上验证。先克隆仓库，或 [下载源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.0.zip) 并在解压目录中打开 PowerShell。
+以下命令已在 Windows 和 Python 3.13 上验证。先克隆仓库，或 [下载源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.1.zip) 并在解压目录中打开 PowerShell。
 
 ```powershell
 git clone https://github.com/YueQiandesedianzi/Group-meeting-ppt.git
@@ -84,7 +84,7 @@ python -m venv .venv
 
 ## 示例数据与隐私
 
-公开示例使用模拟数值、绘制的占位图和汇报人占位文字。结果图使用占位曲线展示插图版式，指标页使用单独的模拟数值。Release 附件的作者、修改者与历史时间戳已清理。
+公开示例使用模拟数值、绘制的占位图和汇报人占位文字。结果图使用占位曲线展示插图版式，指标页使用单独的模拟数值。公开测试 PPTX 已清除模板自带的作者字段。Release 示例附件也已清除作者、修改者和继承的时间戳。
 
 Python 生成过程在本机运行，历史快照会保存提纲和引用图片。DSH 调用在线模型进行梳理时，会将用于分析的文字证据和原文定位发送给已配置的模型服务。分享自己生成的 PPTX 前，可检查文字、图片、讲者备注和文件属性。[DSH 的数据流向与功能限制](plugins/dsh-workbench/README.md)
 

@@ -1,13 +1,13 @@
 meta:
   title: 面向 X 的机器学习建模进展
   subtitle: 组会汇报
-  presenter: 张三
+  presenter: 示例汇报人
   date: 2026-11-09
 
 sections:
   - type: cover
     title: 面向 X 的机器学习建模进展
-    presenter: 张三
+    presenter: 示例汇报人
     date: 2026-11-09
 
   - type: agenda

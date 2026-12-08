@@ -11,6 +11,8 @@ import json
 import os
 import sys
 import zipfile
+
+from report_paths import report_path
 # Windows GBK 控制台下打印中文会乱码；统一把标准输出/错误切到 UTF-8（可重定向）。
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
@@ -74,7 +76,7 @@ def compare(before_path, after_path):
     totals = {}
     for entry in parts:
         totals[entry["status"]] = totals.get(entry["status"], 0) + 1
-    return {"before": os.path.abspath(before_path), "after": os.path.abspath(after_path),
+    return {"before": report_path(before_path), "after": report_path(after_path),
             "totals": totals, "by_category": summary, "parts": parts}
 
 

@@ -35,8 +35,15 @@ python -m unittest discover -s v2/tests -v                          # 快速回�
 $env:GM_PPT_SLOW='1'; python -m unittest discover -s v2/tests -v    # 含客户端往返
 ```
 
-`roundtrip_check.py` 默认用 DSH 自带的 LibreOffice Kit 作为客户端代理；可用 `--node` /
-`--cli` 指定其它渲染/转换器。它不支持 PowerPoint 自动化（当前机器未安装 PowerPoint）。
+`roundtrip_check.py` 和 `tags_probe.py` 使用 DSH 自带的 LibreOffice Kit 作为客户端代理。
+如果 `PATH` 中的 `dsh` 位于 DSH 的 `resources` 目录内，工具会从该目录查找转换器。
+也可将 `DSH_RESOURCES_DIR` 设为 DSH 安装目录下的 `resources` 目录。
+`roundtrip_check.py` 可用 `--node` / `--cli` 显式指定，也可用环境变量
+`GM_PPT_NODE` / `GM_PPT_LOK_CLI` 为两个脚本指定 Node.js 和 LibreOffice Kit CLI。
+找不到 DSH 自带的 Node.js 时，工具会从 `PATH` 查找。已有往返文件可用 `--reuse` 复用。
+
+JSON 报告中的仓库内文件使用仓库相对路径。仓库外文件只记录文件名。
+该往返验证使用 LibreOffice Kit，PowerPoint 兼容性需要在 PowerPoint 中单独复核。
 
 ## 样例内容
 
@@ -51,7 +58,9 @@ $env:GM_PPT_SLOW='1'; python -m unittest discover -s v2/tests -v    # 含客户�
 
 ## 当前结论
 
-见 reports/M0-preliminary.md。要点：
+见 [M0 技术验证记录](reports/M0-preliminary.md)。`reports/` 记录 M0 当时的运行，报告中的字节数对应原始样例包，公开样例清理文档元数据后的大小可能不同。
+
+要点：
 
 - 备用文本身份标记与 SlideID→部件映射在客户端保存后仍可用；**PowerPoint Tags 会被 LibreOffice 全部丢弃**，
   因此身份需要 Tags + 备用文本双载体，并由 doctor 声明客户端能力。

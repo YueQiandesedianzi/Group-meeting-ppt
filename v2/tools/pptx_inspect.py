@@ -9,6 +9,8 @@ import argparse
 import json
 import os
 import sys
+
+from report_paths import report_path
 # Windows GBK 控制台下打印中文会乱码；统一把标准输出/错误切到 UTF-8（可重定向）。
 for _stream in (sys.stdout, sys.stderr):
     if hasattr(_stream, "reconfigure"):
@@ -119,7 +121,7 @@ def inspect_pptx(path):
             "layouts": [l.name for l in master.slide_layouts],
         })
     return {
-        "file": os.path.abspath(path),
+        "file": report_path(path),
         "bytes": os.path.getsize(path),
         "slide_size": [int(prs.slide_width), int(prs.slide_height)],
         "slide_size_in": [round(prs.slide_width / 914400, 3), round(prs.slide_height / 914400, 3)],

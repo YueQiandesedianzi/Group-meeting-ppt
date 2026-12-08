@@ -120,7 +120,7 @@ def main(argv=None):
     before_tags = tag_map(before)
 
     converted = os.path.join(args.outdir, "tags-sample.roundtrip.pptx")
-    meta = rc.convert(rc.DEFAULT_NODE, rc.DEFAULT_CLI, tagged, converted)
+    meta = rc.convert(None, None, tagged, converted)
     after = pi.inspect_pptx(converted)
     after_tags = tag_map(after)
 
