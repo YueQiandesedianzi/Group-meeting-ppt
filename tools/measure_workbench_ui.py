@@ -24,7 +24,7 @@ import yaml  # noqa: E402
 import workbench as wb  # noqa: E402
 import workbench_logic as wl  # noqa: E402
 
-SAMPLE_PATH = r"C:\Users\HP\Documents\科研\组会\2026 秋季学期\第 12 周进展汇报\brief.yaml"
+SAMPLE_PATH = "examples/demo-project/2026 秋季学期/第 12 周示例汇报/brief.yaml"
 
 
 def count_buttons(frame):

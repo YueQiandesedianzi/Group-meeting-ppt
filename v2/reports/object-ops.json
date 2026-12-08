@@ -1,6 +1,6 @@
 {
-  "source": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\reference-template.pptx",
-  "target": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\object-ops.pptx",
+  "source": "v2/samples/reference-template.pptx",
+  "target": "v2/samples/object-ops.pptx",
   "plan": [
     {
       "op": "set_text",
@@ -10,7 +10,7 @@
     {
       "op": "replace_picture",
       "identity": "gmppt:picture:result-chart=cc3fa499-3ac7-4985-a5e7-b082f76b388b",
-      "image": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\assets\\chart-accuracy-v2.png"
+      "image": "v2/samples/assets/chart-accuracy-v2.png"
     },
     {
       "op": "set_geometry",
@@ -41,7 +41,7 @@
     {
       "op": "replace_picture",
       "identity": "gmppt:picture:result-chart=cc3fa499-3ac7-4985-a5e7-b082f76b388b",
-      "image": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\assets\\chart-accuracy-v2.png",
+      "image": "v2/samples/assets/chart-accuracy-v2.png",
       "slide_id": 258,
       "new_media": "/ppt/media/image4.png",
       "shared_media_untouched": true

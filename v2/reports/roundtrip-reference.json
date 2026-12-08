@@ -1,14 +1,14 @@
 {
   "client": "libreoffice-kit",
   "client_is_powerpoint": false,
-  "source": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\reference-template.pptx",
-  "converted": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\reference-template.roundtrip.pptx",
+  "source": "v2/samples/reference-template.pptx",
+  "converted": "v2/samples/reference-template.roundtrip.pptx",
   "source_bytes": 44789,
   "converted_bytes": 53883,
   "convert_meta": {
     "backend": "native",
     "missingFonts": [],
-    "outputPath": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\reference-template.roundtrip.pptx"
+    "outputPath": "v2/samples/reference-template.roundtrip.pptx"
   },
   "sld_id_preserved": true,
   "slide_size_changed": true,

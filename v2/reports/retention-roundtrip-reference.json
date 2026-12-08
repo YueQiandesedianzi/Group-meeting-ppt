@@ -1,6 +1,6 @@
 {
-  "before": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\reference-template.pptx",
-  "after": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\reference-template.roundtrip.pptx",
+  "before": "v2/samples/reference-template.pptx",
+  "after": "v2/samples/reference-template.roundtrip.pptx",
   "totals": {
     "rewritten": 42,
     "added": 1,

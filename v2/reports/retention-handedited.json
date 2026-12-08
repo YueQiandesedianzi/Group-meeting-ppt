@@ -1,6 +1,6 @@
 {
-  "before": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\reference-template.pptx",
-  "after": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\hand-edited.pptx",
+  "before": "v2/samples/reference-template.pptx",
+  "after": "v2/samples/hand-edited.pptx",
   "totals": {
     "rewritten": 6,
     "identical": 43,

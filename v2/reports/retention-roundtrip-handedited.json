@@ -1,6 +1,6 @@
 {
-  "before": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\hand-edited.pptx",
-  "after": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\hand-edited.roundtrip.pptx",
+  "before": "v2/samples/hand-edited.pptx",
+  "after": "v2/samples/hand-edited.roundtrip.pptx",
   "totals": {
     "rewritten": 46,
     "added": 1,

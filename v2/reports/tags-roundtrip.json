@@ -29,6 +29,6 @@
   "convert_meta": {
     "backend": "native",
     "missingFonts": [],
-    "outputPath": "E:\\测试\\group-meeting-ppt-publish\\v2\\samples\\tags-sample.roundtrip.pptx"
+    "outputPath": "v2/samples/tags-sample.roundtrip.pptx"
   }
 }
