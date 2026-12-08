@@ -27,7 +27,6 @@ SAMPLES = os.path.join(V2, "samples")
 REFERENCE = os.path.join(SAMPLES, "reference-template.pptx")
 HAND_EDITED = os.path.join(SAMPLES, "hand-edited.pptx")
 TAGS_SAMPLE = os.path.join(SAMPLES, "tags-sample.pptx")
-OBJECT_OPS = os.path.join(SAMPLES, "object-ops.pptx")
 SLOW = os.environ.get("GM_PPT_SLOW") == "1"
 
 from pptx import Presentation  # noqa: E402

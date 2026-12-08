@@ -4,7 +4,7 @@
 - 分支：`v2-m0`（基线 `9e1a53d`），v1 路径未改动
 - 样例：`v2/samples/reference-template.pptx`、`v2/samples/hand-edited.pptx`
 - 客户端：**LibreOffice Kit**（本机未安装 PowerPoint 或 WPS）
-- 证据：`v2/reports/*.json`（结构、往返、部件保留）
+- 证据：[v0.1.1 归档中的原始 JSON 报告](https://github.com/YueQiandesedianzi/Group-meeting-ppt/tree/v0.1.1/v2/reports)（结构、往返、部件保留）
 
 > 全部结论都基于合成样例与 LibreOffice 代理，**不能等同于 PowerPoint 验收**。凡标注
 > 「代理盲区」的条目，必须在装有 PowerPoint 的目标机上复核后才能进入 M1。

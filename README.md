@@ -2,113 +2,63 @@
 
 [![版本 v0.1.1](https://img.shields.io/badge/version-v0.1.1-blue)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.1)
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-green)](LICENSE)
-![已验证 Python 3.13](https://img.shields.io/badge/Python-3.13-3776AB?logo=python&logoColor=white)
-[![输出 PPTX](https://img.shields.io/badge/output-PPTX-D24726)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.1/group-meeting-ppt-demo-12-slides.pptx)
 
-**把实验记录、图表和提纲整理成可编辑的组会 PowerPoint。**
+**在 DeepSeek Harness（DSH）里，把本周原始材料整理成可编辑的组会 PowerPoint。** 导入 Word、PDF、实验笔记和图片，沿着来源核对汇报要点，逐页选版并微调。生成稿的演讲者备注保留原材料的完整定位。
 
-有原始材料时，在 DeepSeek Harness（DSH）里回查原文、确认要点、逐页选版。已有提纲时，用 Python 或桌面工作台直接生成 PPTX。
-
-[下载 12 页示例 PPTX](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.1/group-meeting-ppt-demo-12-slides.pptx) · [安装 DSH 工作台](plugins/dsh-workbench/README.md#本机安装) · [运行 Python 示例](#用-python-生成第一份-ppt)
+[观看演示](#演示视频) · [安装 DSH 工作台](#用-dsh-从原始材料开始) · [其他使用方式](#其他使用方式)
 
 ## 演示视频
 
-34 秒看完 DSH 工作台的主要流程。从 Word 原文定位到第 4 页换版，微调的内容可以先导出为独立 PPTX。
+34 秒演示 Word 原段落定位、导图确认、第 4 页微调，以及换版前导出旧稿。
 
 https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
-视频使用虚构的积木桥材料和离线示例导图。[在 PR #5 中观看](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
+视频使用虚构的积木桥材料与离线梳理结果。[在 PR #5 中观看](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
 
-## 示例效果
+## 用 DSH 从原始材料开始
 
-12 页 PPTX 由 Python 和内置 `lab` 主题生成，包含封面、目录、章节、结果图、指标和下一步计划。下载后可直接打开，编辑文字或替换图片。
+准备本机 DSH Web 环境、Python 和一份组会 PPTX 模板。按安装说明加载插件，再从 DSH 侧栏进入「组会 PPT 工作台」。[Windows 安装与模板要求](plugins/dsh-workbench/README.md#本机安装)
 
-![12 页组会 PPT 示例总览，展示封面、结果图、指标和下一步计划](docs/assets/slides-overview.png)
+1. **导入并核对材料。** 选择本周的材料文件夹，定位 Word 段落、表格单元格或 PDF 原页。没有文字层的 PDF 页可以手工补录。
+2. **梳理并确认要点。** 在 DSH 中设置默认模型后启动 AI 梳理。打开导图核对来源，编辑、排序并确认要纳入汇报的条目。
+3. **逐页选版并生成。** 按确认顺序逐页选版，用组会模板生成初稿。关联一张原图时，可以选图文排版。
+4. **微调并导出。** 在画布里修改文字，再导出可编辑的 PPTX。
 
-## 选择用法
+使用在线模型梳理时，文字证据、来源定位、原图索引和问答会发给已配置的模型服务。[操作详解与问题排查](plugins/dsh-workbench/README.md)
 
-| 已经准备好的材料 | 推荐入口 | 可以做什么 |
-| --- | --- | --- |
-| Word、PDF、实验笔记或图片 | [DSH 工作台](#用-dsh-从原始材料开始) | 定位原文、确认要点、沿用 PPTX 模板并微调 |
-| 结构化的 `brief.yaml` | [Python 命令行](#用-python-生成第一份-ppt) | 校验提纲、套用主题、生成 PPTX、保存历史快照 |
-| 希望通过界面整理提纲 | [Tkinter 桌面工作台](#桌面工作台与-agent-skill) | 调整段落、管理主题、预览历史、重建单页 |
-| 支持 `SKILL.md` 的本地客户端 | [Agent Skill](SKILL.md) | 让 Agent 按字段规范整理提纲，再调用生成脚本 |
-
-## 快速开始
-
-### 用 DSH 从原始材料开始
-
-1. 准备本机 DSH Web 环境和组会 PPTX 模板，按说明安装工作台。启用 AI 梳理前，在 DSH 中配置默认模型。[安装与模板说明](plugins/dsh-workbench/README.md#本机安装)
-2. 打开「组会 PPT 工作台」，导入材料文件夹。核对原段落、页码或原图，在导图中确认要进入汇报的内容。
-3. 逐页选版并生成初稿。微调后导出可编辑 PPTX，完整原文定位保存在讲者备注中。换版时，可先导出保留微调的旧稿，再按新版式生成。
+## 其他使用方式
 
 ### 用 Python 生成第一份 PPT
 
-以下命令已在 Windows 和 Python 3.13 上验证。先克隆仓库，或 [下载源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.1.zip) 并在解压目录中打开 PowerShell。
+已有结构化提纲时，可用 Python 直接生成 PPTX。以下命令已在 Windows 和 Python 3.13 上验证。克隆仓库或解压源码后，在项目根目录打开 PowerShell。[下载源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.1.zip)
 
 ```powershell
-git clone https://github.com/YueQiandesedianzi/Group-meeting-ppt.git
-Set-Location Group-meeting-ppt
 python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe scripts/generate_ppt.py assets/demo_brief.yaml -o out/demo.pptx --template lab
 ```
 
-已经下载 ZIP 时，从 `python -m venv .venv` 开始。输出在 `out/demo.pptx`。要生成自己的汇报，复制 [示例提纲](assets/demo_brief.yaml)，替换其中的内容和图片，再将命令中的示例路径换成新文件。
+在 PowerPoint 中打开 `out/demo.pptx`。要生成自己的汇报，复制示例提纲，替换文字与配图，再将命令里的输入路径改为新提纲。[示例提纲](assets/demo_brief.yaml) · [下载 12 页示例 PPTX](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.1/group-meeting-ppt-demo-12-slides.pptx) · [版式与字段](references/layout-library.md)
 
 ### 桌面工作台与 Agent Skill
 
-桌面入口需要 Tkinter。安装 Python 依赖后，可从工作台整理大纲，或使用模板向导从参考 PPTX 中提取主题。
-
-```powershell
-.\.venv\Scripts\python.exe scripts/workbench.py
-.\.venv\Scripts\python.exe scripts/template_wizard.py
-```
-
-使用 Agent Skill 时，将整个仓库放入客户端的技能目录。字段和生成流程见 [SKILL.md](SKILL.md)。
-
-<details>
-<summary>查看桌面工作台</summary>
-
-![Tkinter 桌面工作台](docs/assets/workbench.png)
-
-</details>
-
-## 主题、版式与重建
-
-- Python 使用 `brief.yaml` 作为内容输入。`default` 和 `lab` 是内置主题。[查看 10 类版式和字段说明](references/layout-library.md)
-- 需要沿用 PPTX 的版式和母版时，使用 DSH 工作台的模板功能。复制旧模板前请检查母版、备注和隐藏内容。[查看 DSH 模板要求](plugins/dsh-workbench/README.md#本机安装)
-- 用 `--history-dir out/history` 保存结构化提纲、主题、预览和引用图片。移动或备份时保留整个历史目录。
-- 页数和页序一致时，可用 `--slide 2` 只重建现有 PPTX 的第 2 页。要彻底清除曾引用的旧图，建议重新生成到一个新文件。
-- 本机缺少模板指定字体时可换用已安装的字体。生成后请检查长标题和表格是否超出页面。
-
-## 示例数据与隐私
-
-公开示例使用模拟数值、绘制的占位图和汇报人占位文字。结果图使用占位曲线展示插图版式，指标页使用单独的模拟数值。公开测试 PPTX 已清除模板自带的作者字段。Release 示例附件也已清除作者、修改者和继承的时间戳。
-
-Python 生成过程在本机运行，历史快照会保存提纲和引用图片。DSH 调用在线模型进行梳理时，会将用于分析的文字证据和原文定位发送给已配置的模型服务。分享自己生成的 PPTX 前，可检查文字、图片、讲者备注和文件属性。[DSH 的数据流向与功能限制](plugins/dsh-workbench/README.md)
+- **Tkinter 桌面工作台**适合在图形界面编辑提纲、管理主题、预览历史和重建单页。安装 Python 依赖后运行 `.\.venv\Scripts\python.exe scripts/workbench.py`。从参考 PPTX 提取配色和字体时，可启动 `scripts/template_wizard.py`。
+- **Agent Skill**适合在支持 `SKILL.md` 的客户端里整理提纲和调用 Python 生成器。将仓库放入客户端的技能目录，按说明使用。[Skill 用法、历史保存与单页重建](SKILL.md)
 
 ## 开发与测试
 
-| 目录 | 内容 |
-| --- | --- |
-| [`plugins/dsh-workbench/`](plugins/dsh-workbench/) | DSH 插件与工作台使用说明 |
-| [`scripts/`](scripts/) | Python 生成器、桌面工作台、模板向导 |
-| [`assets/`](assets/) 和 [`templates/`](templates/) | 示例提纲、配图和内置主题 |
-| [`tests/`](tests/) 和 [`v2/`](v2/) | Python 回归测试与独立的对象级编辑技术验证 |
-
-在仓库根目录运行：
+DSH 插件在 `plugins/dsh-workbench/`，Python 生成器与桌面工具在 `scripts/`。在仓库根目录运行下列命令。Tkinter 界面测试需要可用的显示环境，`v2` 的可选往返测试需要 Office 转换环境。
 
 ```powershell
+node --test plugins/dsh-workbench/tests/review.test.js
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 .\.venv\Scripts\python.exe -m unittest discover -s v2/tests -v
-node --test plugins/dsh-workbench/tests/review.test.js
 ```
 
-Tkinter 界面测试需要可用的显示环境，v2 的可选往返测试需要 Office 转换环境。[桌面工作台易用性评估](docs/workbench-usability.md) · [v2 技术验证](v2/README.md)
+[桌面工作台易用性评估](docs/workbench-usability.md) · [PPTX 对象编辑实验](v2/README.md)
 
 ## 反馈与许可
 
-报告问题时请附运行入口、操作系统、Python 或 DSH 版本和复现步骤。如需附材料或模板，请使用脱敏后的最小示例。[提交 Issue](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues)
+反馈时请提供操作系统、DSH 或 Python 版本、复现步骤和必要的报错。需要附材料时，请使用脱敏后的最小示例。[提交 Issue](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues)
 
-代码采用 [MIT License](LICENSE)。感谢玻尔（Bohrium）为调试与验证提供模型服务，以及 `python-pptx`、PyYAML、Pillow、lxml、NumPy 和 Matplotlib 等开源项目。
+代码采用 [MIT License](LICENSE)。感谢玻尔（Bohrium）为调试与验证提供模型服务，以及 python-pptx、PyYAML、Pillow、lxml、NumPy 和 Matplotlib 等开源项目。
