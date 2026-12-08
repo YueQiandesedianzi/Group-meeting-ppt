@@ -9,7 +9,7 @@
 
 *Trace source evidence, approve findings, and export editable PowerPoint slides for lab meetings.*
 
-[观看演示](#演示视频) · [安装 DSH 工作台](#用-dsh-从原始材料开始) · [其他使用方式](#其他使用方式)
+[观看演示](#演示视频) · [安装 DSH 工作台](#用-dsh-从原始材料开始) · [试用示例](#试用示例) · [Python、Tkinter 与 Agent Skill](#其他使用方式)
 
 ## 演示视频
 
@@ -17,27 +17,35 @@
 
 https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
-视频使用虚构的积木桥材料与离线梳理结果。[查看工作台截图](examples/dsh-block-bridge/README.md#界面预览) · [在 PR #5 中观看](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
+视频使用虚构的积木桥材料与离线梳理结果。[在 PR #5 中观看](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
 
 ## 用 DSH 从原始材料开始
 
-在本机准备 DeepSeek Harness（DSH）Web 和 Python，加载插件后从 DSH 侧栏打开「组会 PPT 工作台」。[Windows 安装说明](plugins/dsh-workbench/README.md#本机安装) · [下载 v0.1.2 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.2.zip)
+在本机准备 DeepSeek Harness（DSH）Web 和 Python。克隆 `main` 或解压当前源码包，加载插件后从 DSH 侧栏打开「组会 PPT 工作台」。当前源码包包含本页的 DSH 示例。[Windows 安装说明](plugins/dsh-workbench/README.md#本机安装) · [下载 main 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/heads/main.zip)
 
-**无需配置模型即可试用。** 从「打开 PPT 初稿」载入 4 页积木桥样稿，就能直接改字、调整格式并导出可编辑 PPTX。[下载 4 页 DSH 样稿](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/main/examples/dsh-block-bridge/block-bridge-starter.pptx) · [查看示例指南](examples/dsh-block-bridge/README.md)
+<img src="examples/dsh-block-bridge/dsh-preview.png" width="720" alt="DSH 工作台左侧列出已确认的要点，右侧预览积木桥示例的第 4 页版式">
 
-**从原始材料生成新汇报。** 使用示例模板或符合要求的组会模板，并在 DSH 中配置默认模型。[模板格式要求](plugins/dsh-workbench/README.md#准备环境)
+### 工作台特色
 
-1. **回查原始证据。** 导入 Word、PDF、实验笔记和图片，定位原段落、表格单元格或 PDF 原页。扫描页可手工补录。
-2. **确认哪些要点进入汇报。** 配置 DSH 默认模型后启动 AI 梳理，再到导图中核对、编辑、排序和确认条目。生成稿按确认顺序排页。
-3. **沿用组会模板并导出可编辑 PPTX。** 逐页选版并微调文字，在支持的页面上可从原稿导入原生图表、表格或示意图。换版前可先导出保留微调的旧稿。
+- **回查证据。** 从 Word、PDF、实验笔记和图片中核对原段落、表格单元格或 PDF 原页。扫描页可手工补录，完整出处随稿件写入演讲者备注。
+- **由你决定哪些内容入稿。** 配置 DSH 默认模型后启动 AI 梳理，在导图中核对、编辑、排序并确认条目。生成稿按确认顺序排页。
+- **沿用组会模板，逐页选版。** 生成前提供符合要求的本机 PPTX 模板，按页调整图文布局。换版前可先导出保留微调的旧稿。[模板格式要求](plugins/dsh-workbench/README.md#准备环境)
+- **保留可编辑对象。** 在画布里微调文字。在支持的页面上，可从原稿导入原生图表、表格或示意图，导出后仍可在 PowerPoint 编辑。
 
 原图像素用于本机预览。使用在线模型时，文字证据、材料相对路径与定位、原图索引、要点及问答会发送给配置的模型服务。[操作详解、数据流向与排查](plugins/dsh-workbench/README.md)
+
+### 试用示例
+
+- **积木桥 · 4 页样稿。** 在工作台点「打开 PPT 初稿」，直接改字、调整格式并导出。无需配置模型。[下载样稿](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/main/examples/dsh-block-bridge/block-bridge-starter.pptx) · [试用指南](examples/dsh-block-bridge/README.md)
+- **材料组会 · 合成拉伸实验。** 查看从实验条件、应力–应变曲线到结论与下一步的汇报示例。[查看案例](examples/dsh-materials-report/README.md)
+
+<a href="examples/dsh-materials-report/README.md"><img src="examples/dsh-materials-report/overview.png" width="720" alt="多页材料组会汇报预览，展示合成拉伸实验的条件、曲线、结论和下一步"></a>
 
 ## 其他使用方式
 
 ### 用 Python 生成第一份 PPT
 
-已有结构化提纲时，可用 Python 直接生成 PPTX。解压上面的源码包后，在项目根目录打开 PowerShell。以下命令已在 Windows 和 Python 3.13 上验证。
+已有结构化提纲时，可用 Python 直接生成 PPTX。解压源码包后，在项目根目录打开 PowerShell。以下命令已在 Windows 和 Python 3.13 上验证。[下载 v0.1.2 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.2.zip)
 
 ```powershell
 python -m venv .venv
@@ -46,6 +54,8 @@ python -m venv .venv
 ```
 
 在 PowerPoint 中打开 `out/demo.pptx`。要生成自己的汇报，复制示例提纲，替换文字与配图，再将命令里的输入路径改为新提纲。[示例提纲](assets/demo_brief.yaml) · [下载 Python 生成的 12 页示例 PPTX](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.2/group-meeting-ppt-demo-12-slides.pptx) · [版式与字段](references/layout-library.md)
+
+用 `--history-dir` 保存历史快照，用 `--slide N` 重建现有 PPT 的指定页。[命令行用法](SKILL.md)
 
 ### 桌面工作台与 Agent Skill
 
@@ -68,4 +78,6 @@ node --test plugins/dsh-workbench/tests/review.test.js
 
 反馈时请提供操作系统、DSH 或 Python 版本、复现步骤和必要的报错。需要附材料时，请使用脱敏后的最小示例。[提交 Issue](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues)
 
-代码采用 [MIT License](LICENSE)。感谢玻尔（Bohrium）为调试与验证提供模型服务，以及 python-pptx、PyYAML、Pillow、lxml、NumPy 和 Matplotlib 等开源项目。
+[v0.1.2 发布页](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.2) · [更新记录](CHANGELOG.md) · [MIT 许可](LICENSE)
+
+感谢玻尔（Bohrium）为调试与验证提供模型服务，以及 python-pptx、PyYAML、Pillow、lxml、NumPy 和 Matplotlib 等开源项目。

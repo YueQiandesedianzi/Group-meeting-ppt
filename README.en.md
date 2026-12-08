@@ -4,7 +4,7 @@
 
 **Turn research materials into editable PowerPoint slides for lab meetings.** In DeepSeek Harness (DSH), review AI-organized findings against the original sources and choose what goes into your presentation. The exported PPTX records source locations in the speaker notes.
 
-[Watch the demo](#demo) · [Install the DSH workbench](#install-the-dsh-workbench) · [Try the DSH example](examples/dsh-block-bridge/README.md)
+[Watch the demo](#demo) · [Install the DSH workbench](#install-the-dsh-workbench) · [Try the examples](#example-decks) · [Python, Tkinter, and agent skill](#other-ways-to-work)
 
 ## Demo
 
@@ -12,11 +12,11 @@ In 34 seconds, the demo traces a finding to a Word paragraph, confirms what to i
 
 https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
-[See the workbench screenshot](examples/dsh-block-bridge/README.md#界面预览) · [Watch in PR #5](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
+[Watch in PR #5](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
 
 ## Install the DSH workbench
 
-Install DSH Web and Python. In PowerShell, run these commands from the cloned repository or the extracted [v0.1.2 source ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.2.zip).
+Install DSH Web and Python. Clone `main` or extract the current source ZIP, which includes the DSH examples on this page. Run these commands in PowerShell from the repository root. [Download the main source ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/heads/main.zip) · [Windows installation guide](plugins/dsh-workbench/README.md#本机安装)
 
 ```powershell
 python -m pip install -r plugins/dsh-workbench/requirements.txt
@@ -26,21 +26,31 @@ dsh plugin --profile web add "link:$bundle"
 dsh web --host 127.0.0.1
 ```
 
-Open the URL printed by DSH and select **组会 PPT 工作台** (Group Meeting PPT) in the sidebar. To try the workbench without configuring a model, [download the four-slide starter PPTX](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/main/examples/dsh-block-bridge/block-bridge-starter.pptx) and choose **打开 PPT 初稿** (Open PPT draft). Edit the title on slide 4, then choose **导出可编辑 PPT** (Export editable PowerPoint).
+Open the URL printed by DSH and select **组会 PPT 工作台** (Group Meeting PPT) in the sidebar.
 
-To generate a new deck from source material, configure a default model and provide a compatible template. [Sample materials and template](examples/dsh-block-bridge/README.md#获取文件) · [Windows installation and template requirements](plugins/dsh-workbench/README.md#本机安装)
+<img src="examples/dsh-block-bridge/dsh-preview.png" width="720" alt="The DSH workbench shows confirmed findings on the left and the fourth slide of the block-bridge example on the right">
 
-1. **Check the evidence.** Import Word documents, PDFs, notes, and images. Go back to the original paragraph, table cell, or PDF page.
-2. **Approve the findings.** Use your configured DSH model to organize the material. Review, edit, and reorder the outline. Confirm the items you want in the deck.
-3. **Build and edit the deck.** Pick a layout for each slide, generate a draft from your template, and adjust the text. Export an editable PPTX. Save your edits before regenerating a draft with a new layout.
+### Workbench highlights
+
+- **Trace the evidence.** Import Word documents, PDFs, notes, and images. Check the original paragraph, table cell, or PDF page. The exported deck records source locations in the speaker notes.
+- **Choose what goes into the deck.** Use your configured DSH model to organize the material. Review, edit, reorder, and confirm the findings. The draft follows the order you approve.
+- **Use your own meeting template.** Provide a compatible local PPTX template and choose a layout for each slide. You can export a draft with its edits before regenerating it with a different layout. [Template requirements](plugins/dsh-workbench/README.md#准备环境)
+- **Keep objects editable.** Adjust text on the canvas. On supported slides, import native charts, tables, or diagrams from an existing deck and edit them in PowerPoint after export.
 
 Original image pixels are used for local previews. If you use an online model, the configured provider receives evidence excerpts, relative file paths and locations within sources, image indexes, outline items, and questions and answers. [Workflow, data handling, and troubleshooting](plugins/dsh-workbench/README.md)
+
+### Example decks
+
+- **Block bridge · four-slide starter.** Choose **打开 PPT 初稿** (Open PPT draft), make an edit, then choose **导出可编辑 PPT** (Export editable PowerPoint). You can try this without setting up a model. [Download the starter](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/main/examples/dsh-block-bridge/block-bridge-starter.pptx) · [Example guide](examples/dsh-block-bridge/README.md)
+- **Materials lab meeting · synthetic tensile data.** See a meeting deck that goes from test conditions and stress–strain curves to conclusions and next steps. [See the case study](examples/dsh-materials-report/README.md)
+
+<a href="examples/dsh-materials-report/README.md"><img src="examples/dsh-materials-report/overview.png" width="720" alt="A preview of several slides from the synthetic tensile-test report, showing test conditions, results, conclusions, and next steps"></a>
 
 ## Other ways to work
 
 ### Generate from an outline with Python
 
-If you already have a structured outline, the Python generator can turn it into a deck. Open PowerShell in the repository root. These commands were tested on Windows with Python 3.13.
+If you already have a structured outline, the Python generator can turn it into a deck. Open PowerShell in the extracted source directory. These commands were tested on Windows with Python 3.13. [Download the v0.1.2 source ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.2.zip)
 
 ```powershell
 python -m venv .venv
@@ -50,6 +60,8 @@ python -m venv .venv
 
 Open `out/demo.pptx` in PowerPoint. To make your own deck, copy the [example outline](assets/demo_brief.yaml) and replace its text and images. [Download the 12-slide Python example](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.2/group-meeting-ppt-demo-12-slides.pptx) · [Layouts and fields](references/layout-library.md)
 
+Use `--history-dir` to keep snapshots and `--slide N` to rebuild a single slide in an existing deck. [Command-line options](SKILL.md)
+
 ### Desktop workbench and agent skill
 
 - **Tkinter.** After installing the Python dependencies, run `.\.venv\Scripts\python.exe scripts/workbench.py` to edit outlines, manage themes, preview earlier drafts, or rebuild a slide. Use `scripts/template_wizard.py` to extract colors and fonts from a reference deck.
@@ -57,4 +69,6 @@ Open `out/demo.pptx` in PowerPoint. To make your own deck, copy the [example out
 
 ## Feedback and license
 
-Report issues with your OS, DSH or Python version, and steps to reproduce. If you attach source material, use a small anonymized example. [Open an issue](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues) · [MIT License](LICENSE)
+Report issues with your OS, DSH or Python version, and steps to reproduce. If you attach source material, use a small anonymized example. [Open an issue](https://github.com/YueQiandesedianzi/Group-meeting-ppt/issues)
+
+[v0.1.2 release](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.2) · [Changelog](CHANGELOG.md) · [MIT License](LICENSE)
