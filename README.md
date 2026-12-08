@@ -1,27 +1,37 @@
 # Group Meeting PPT
 
-把组会材料整理成可编辑的 PowerPoint。可以从 Word、PDF、实验笔记和图片开始，在 DeepSeek Harness（DSH）里确认要点、逐页选版并微调。已有结构化提纲时，可以用 Python 批量生成，也可以在桌面工作台中编辑和重建单页。
+**从实验记录到可编辑的组会 PowerPoint。**
 
-[演示视频](#演示视频) · [快速开始](#快速开始) · [选择工作方式](#选择工作方式) · [测试](#测试) · [反馈](#反馈)
+在 DeepSeek Harness（DSH）中导入 Word、PDF、实验笔记和图片，确认要点后逐页选版。导出的每页幻灯片在演讲者备注中保留完整的原文定位。
+
+[安装 DSH 工作台](plugins/dsh-workbench/README.md#本机安装) · [运行 Python 示例](#用-python-生成第一份-ppt)
 
 ## 演示视频
 
-[观看 34 秒 DSH 工作台演示](https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c) · [在 PR #5 中播放](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
+**34 秒看完 DSH 工作台。** 从定位 Word 原文开始，确认要点、微调第 4 页，再导出带修改的旧稿并生成新版式的 PPTX。
 
-视频使用虚构的积木桥实验材料和离线生成的示例导图。演示从定位 Word 原段落开始，经确认要点和第 4 页微调，最后导出保留修改的旧稿，再按新版式生成初稿。
+https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
-![通过 Python 与 lab 主题生成的 12 页示例 PowerPoint](docs/assets/slides-overview.png)
+演示使用虚构的积木桥材料和离线生成的示例导图。[在 PR #5 中观看并查看验收记录](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
 
 ## 选择工作方式
 
 | 入口 | 适用场景 | 主要能力 |
 | --- | --- | --- |
-| [DSH 组会 PPT 工作台](plugins/dsh-workbench/README.md) | 本周材料分散在多个文件中 | 回查原段落或页码，确认 AI 梳理的要点，使用 PPTX 模板生成初稿并逐页微调 |
-| [Python 命令行](#快速开始) | 已有 `brief.yaml`，需要按主题重复生成 | 校验内容和图片、生成 16:9 PPTX、归档历史版本、按页重建 |
-| [Tkinter 桌面工作台](#桌面工作台与-agent-skill) | 希望在图形界面编辑提纲或管理历史版本 | 调整段落顺序、选择主题、预览历史、从自己的 PPTX 提取主题 |
-| [Agent Skill](SKILL.md) | 在支持 `SKILL.md` 的本地客户端中工作 | 按字段规范整理 `brief.yaml`，通过同一套 Python 脚本校验与生成 |
+| [DSH 工作台](#从本机材料开始) | 手头有原始材料 | 核对来源、确认要点、沿用 PPTX 模板并微调 |
+| [Python 命令行](#用-python-生成第一份-ppt) | 已有 `brief.yaml` | 按主题生成 16:9 PPTX、保存快照、重建单页 |
+| [Tkinter 桌面工作台](#桌面工作台与-agent-skill) | 想在界面里整理提纲 | 重排段落、管理主题、预览历史 |
+| [Agent Skill](SKILL.md) | 在支持 `SKILL.md` 的客户端中工作 | 整理、校验并渲染 `brief.yaml` |
 
 ## 快速开始
+
+### 从本机材料开始
+
+准备支持本机目录选择和 Office Kit 的 DSH Web 环境，以及一份组会 PPTX 模板。按安装说明加载插件后，从 DSH 侧栏打开「组会 PPT 工作台」。[DSH 安装与模板配置](plugins/dsh-workbench/README.md#本机安装)
+
+1. **导入材料。** 点开 Word 段落或 PDF 原页，核对汇报要引用的内容。
+2. **确认要点。** 逐项决定纳入哪些结论，并调整汇报顺序。AI 梳理使用 DSH 默认模型，在线模型会收到文字证据和定位信息。
+3. **生成并微调。** 逐页选版，生成初稿，改好文字后导出独立的可编辑 PPTX。
 
 ### 用 Python 生成第一份 PPT
 
@@ -52,10 +62,6 @@ sections:
       - 完成数据预处理和基线复现
 ```
 
-### 从本机材料开始
-
-准备支持本机目录选择和 Office Kit 的 DSH Web 环境，以及一份组会 PPTX 模板。加载插件后，从 DSH 侧栏打开「组会 PPT 工作台」，依次**导入材料、确认导图、逐页选版、微调并导出**。使用 AI 梳理时需要在 DSH 中配置模型，请根据材料敏感性选择服务提供方。[DSH 安装与模板配置](plugins/dsh-workbench/README.md#本机安装)
-
 ### 桌面工作台与 Agent Skill
 
 ```powershell
@@ -66,9 +72,20 @@ sections:
 桌面工作台支持大纲调整、主题管理、后台生成、历史预览和单页重建。模板向导可从参考 PPTX 提取配色、字体和页面尺寸。将整个仓库目录放入支持 `SKILL.md` 的客户端技能目录，即可按客户端的技能发现方式使用。字段和命令见 [SKILL.md](SKILL.md)。
 
 <details>
-<summary>查看 Tkinter 桌面工作台与示例页</summary>
+<summary>查看 Tkinter 桌面工作台</summary>
 
 ![Tkinter 桌面工作台](docs/assets/workbench.png)
+
+</details>
+
+## 生成效果
+
+以下 12 页示例由 Python 命令行使用内置 `lab` 主题生成。
+
+![实验进展汇报示例，包含封面、结果图、指标和下一步计划](docs/assets/slides-overview.png)
+
+<details>
+<summary>展开查看封面、结果图和指标页</summary>
 
 ![封面页](docs/assets/slide-01-cover.png)
 ![结果图页](docs/assets/slide-08-figure.png)
