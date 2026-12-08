@@ -1,5 +1,10 @@
 # 更新记录
 
+## [v0.1.4](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.4)
+
+- 优化中英文首页，统一封面与架构图的视觉风格，突出 DSH 演示、安装入口及实拍界面。
+- 整理两套 DSH 示例的试用入口，保留可编辑成品预览和独立的 12 页 Python 示例。
+
 ## [v0.1.3](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.3)
 
 - 中英文首页展示 DSH 工作台截图和实际导出的汇报样例，更早提供 DSH、Python 和 Agent Skill 入口。

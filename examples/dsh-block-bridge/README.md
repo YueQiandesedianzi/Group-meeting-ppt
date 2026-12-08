@@ -4,13 +4,13 @@
 
 ## 获取文件
 
-本示例随 `v0.1.3` 提供。可[下载 v0.1.3 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.3.zip)、[下载 DSH 示例包](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.3/group-meeting-ppt-dsh-demos-v0.1.3.zip)，或按下表单独获取文件。
+本示例随 `v0.1.4` 提供。可[下载 v0.1.4 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.4.zip)、[下载 DSH 示例包](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.4/group-meeting-ppt-dsh-demos-v0.1.4.zip)，或按下表单独获取文件。
 
 | 文件 | 用途 |
 | --- | --- |
-| [下载 4 页工作台初稿](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-block-bridge/block-bridge-starter.pptx) | 在 DSH 中直接打开并微调。 |
-| [下载组会模板](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-block-bridge/group-meeting.pptx) | 从材料重新生成初稿时使用。模板包含标题占位符、母版和原生备注。 |
-| [下载实验记录](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-block-bridge/materials/02-%E6%9C%AC%E5%91%A8%E5%AE%9E%E9%AA%8C%E8%AE%B0%E5%BD%95.docx) · [打开承重原图](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.3/examples/dsh-block-bridge/materials/01-%E7%A7%AF%E6%9C%A8%E6%A1%A5%E6%89%BF%E9%87%8D%E5%AF%B9%E6%AF%94.png) | 把两个文件按原名保存在同一个 `materials` 目录，供工作台导入和核对。 |
+| [下载 4 页工作台初稿](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/block-bridge-starter.pptx) | 在 DSH 中直接打开并微调。 |
+| [下载组会模板](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/group-meeting.pptx) | 从材料重新生成初稿时使用。模板包含标题占位符、母版和原生备注。 |
+| [下载实验记录](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/materials/02-%E6%9C%AC%E5%91%A8%E5%AE%9E%E9%AA%8C%E8%AE%B0%E5%BD%95.docx) · [打开承重原图](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/v0.1.4/examples/dsh-block-bridge/materials/01-%E7%A7%AF%E6%9C%A8%E6%A1%A5%E6%89%BF%E9%87%8D%E5%AF%B9%E6%AF%94.png) | 把两个文件按原名保存在同一个 `materials` 目录，供工作台导入和核对。 |
 
 ## 在本机练习微调和导出
 
