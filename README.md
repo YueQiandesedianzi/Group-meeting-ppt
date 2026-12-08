@@ -1,15 +1,17 @@
 # Group Meeting PPT
 
-[![版本 v0.1.1](https://img.shields.io/badge/version-v0.1.1-blue)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.1)
+[![版本 v0.1.2](https://img.shields.io/badge/version-v0.1.2-blue)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.2)
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
-**在 DeepSeek Harness（DSH）里，把本周原始材料整理成可编辑的组会 PowerPoint。** 导入 Word、PDF、实验笔记和图片，沿着来源核对汇报要点，逐页选版并微调。生成稿的演讲者备注保留原材料的完整定位。
+**把科研原始材料整理成可回查出处、可编辑的组会 PowerPoint。** AI 帮你梳理要点，你核对原文、决定哪些内容进入汇报。DSH 导出的 PPTX 在演讲者备注中保留来源定位。
+
+*Trace source evidence, approve findings, and export editable PowerPoint slides for lab meetings.*
 
 [观看演示](#演示视频) · [安装 DSH 工作台](#用-dsh-从原始材料开始) · [其他使用方式](#其他使用方式)
 
 ## 演示视频
 
-34 秒演示 Word 原段落定位、导图确认、第 4 页微调，以及换版前导出旧稿。
+这段 34 秒的 DSH 演示从定位 Word 原段落开始，接着确认要点、微调第 4 页，最后导出保留修改的旧稿，再用新选的版式生成初稿。
 
 https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
@@ -17,20 +19,19 @@ https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
 ## 用 DSH 从原始材料开始
 
-准备本机 DSH Web 环境、Python 和一份组会 PPTX 模板。按安装说明加载插件，再从 DSH 侧栏进入「组会 PPT 工作台」。[Windows 安装与模板要求](plugins/dsh-workbench/README.md#本机安装)
+准备 DeepSeek Harness（DSH）Web 环境、Python 和一份组会 PPTX 模板。获取源码后按安装说明加载插件，再从 DSH 侧栏打开「组会 PPT 工作台」。[Windows 安装与模板要求](plugins/dsh-workbench/README.md#本机安装) · [下载 v0.1.2 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.2.zip)
 
-1. **导入并核对材料。** 选择本周的材料文件夹，定位 Word 段落、表格单元格或 PDF 原页。没有文字层的 PDF 页可以手工补录。
-2. **梳理并确认要点。** 在 DSH 中设置默认模型后启动 AI 梳理。打开导图核对来源，编辑、排序并确认要纳入汇报的条目。
-3. **逐页选版并生成。** 按确认顺序逐页选版，用组会模板生成初稿。关联一张原图时，可以选图文排版。
-4. **微调并导出。** 在画布里修改文字，再导出可编辑的 PPTX。
+1. **回查原始证据。** 导入 Word、PDF、实验笔记和图片，定位原段落、表格单元格或 PDF 原页。扫描页可手工补录。
+2. **确认哪些要点进入汇报。** 配置 DSH 默认模型后启动 AI 梳理，再到导图中核对、编辑、排序和确认条目。生成稿按确认顺序排页。
+3. **沿用组会模板并导出可编辑 PPTX。** 逐页选版并微调文字，在支持的页面上可从原稿导入原生图表、表格或示意图。换版前可先导出保留微调的旧稿。
 
-使用在线模型梳理时，文字证据、来源定位、原图索引和问答会发给已配置的模型服务。[操作详解与问题排查](plugins/dsh-workbench/README.md)
+原图像素用于本机预览。使用在线模型时，文字证据、材料相对路径与定位、原图索引、要点及问答会发送给配置的模型服务。[操作详解、数据流向与排查](plugins/dsh-workbench/README.md)
 
 ## 其他使用方式
 
 ### 用 Python 生成第一份 PPT
 
-已有结构化提纲时，可用 Python 直接生成 PPTX。以下命令已在 Windows 和 Python 3.13 上验证。克隆仓库或解压源码后，在项目根目录打开 PowerShell。[下载源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.1.zip)
+已有结构化提纲时，可用 Python 直接生成 PPTX。解压上面的源码包后，在项目根目录打开 PowerShell。以下命令已在 Windows 和 Python 3.13 上验证。
 
 ```powershell
 python -m venv .venv
@@ -38,7 +39,7 @@ python -m venv .venv
 .\.venv\Scripts\python.exe scripts/generate_ppt.py assets/demo_brief.yaml -o out/demo.pptx --template lab
 ```
 
-在 PowerPoint 中打开 `out/demo.pptx`。要生成自己的汇报，复制示例提纲，替换文字与配图，再将命令里的输入路径改为新提纲。[示例提纲](assets/demo_brief.yaml) · [下载 12 页示例 PPTX](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.1/group-meeting-ppt-demo-12-slides.pptx) · [版式与字段](references/layout-library.md)
+在 PowerPoint 中打开 `out/demo.pptx`。要生成自己的汇报，复制示例提纲，替换文字与配图，再将命令里的输入路径改为新提纲。[示例提纲](assets/demo_brief.yaml) · [下载 Python 生成的 12 页示例 PPTX](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/download/v0.1.2/group-meeting-ppt-demo-12-slides.pptx) · [版式与字段](references/layout-library.md)
 
 ### 桌面工作台与 Agent Skill
 
