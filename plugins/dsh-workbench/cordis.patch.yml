@@ -1,0 +1,3 @@
+- insert:
+    - id: group-meeting-ppt-workbench
+      name: '@local/group-meeting-ppt-workbench'
