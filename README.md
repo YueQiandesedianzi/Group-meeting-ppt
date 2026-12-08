@@ -3,6 +3,8 @@
 [![版本 v0.1.2](https://img.shields.io/badge/version-v0.1.2-blue)](https://github.com/YueQiandesedianzi/Group-meeting-ppt/releases/tag/v0.1.2)
 [![MIT 许可证](https://img.shields.io/badge/license-MIT-green)](LICENSE)
 
+简体中文 · [English](README.en.md)
+
 **把科研原始材料整理成可回查出处、可编辑的组会 PowerPoint。** AI 帮你梳理要点，你核对原文、决定哪些内容进入汇报。DSH 导出的 PPTX 在演讲者备注中保留来源定位。
 
 *Trace source evidence, approve findings, and export editable PowerPoint slides for lab meetings.*
@@ -15,11 +17,15 @@
 
 https://github.com/user-attachments/assets/6d189f2a-a214-4434-8bf3-38584e8a166c
 
-视频使用虚构的积木桥材料与离线梳理结果。[在 PR #5 中观看](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
+视频使用虚构的积木桥材料与离线梳理结果。[查看工作台截图](examples/dsh-block-bridge/README.md#界面预览) · [在 PR #5 中观看](https://github.com/YueQiandesedianzi/Group-meeting-ppt/pull/5)
 
 ## 用 DSH 从原始材料开始
 
-准备 DeepSeek Harness（DSH）Web 环境、Python 和一份组会 PPTX 模板。获取源码后按安装说明加载插件，再从 DSH 侧栏打开「组会 PPT 工作台」。[Windows 安装与模板要求](plugins/dsh-workbench/README.md#本机安装) · [下载 v0.1.2 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.2.zip)
+在本机准备 DeepSeek Harness（DSH）Web 和 Python，加载插件后从 DSH 侧栏打开「组会 PPT 工作台」。[Windows 安装说明](plugins/dsh-workbench/README.md#本机安装) · [下载 v0.1.2 源码 ZIP](https://github.com/YueQiandesedianzi/Group-meeting-ppt/archive/refs/tags/v0.1.2.zip)
+
+**无需配置模型即可试用。** 从「打开 PPT 初稿」载入 4 页积木桥样稿，就能直接改字、调整格式并导出可编辑 PPTX。[下载 4 页 DSH 样稿](https://raw.githubusercontent.com/YueQiandesedianzi/Group-meeting-ppt/main/examples/dsh-block-bridge/block-bridge-starter.pptx) · [查看示例指南](examples/dsh-block-bridge/README.md)
+
+**从原始材料生成新汇报。** 使用示例模板或符合要求的组会模板，并在 DSH 中配置默认模型。[模板格式要求](plugins/dsh-workbench/README.md#准备环境)
 
 1. **回查原始证据。** 导入 Word、PDF、实验笔记和图片，定位原段落、表格单元格或 PDF 原页。扫描页可手工补录。
 2. **确认哪些要点进入汇报。** 配置 DSH 默认模型后启动 AI 梳理，再到导图中核对、编辑、排序和确认条目。生成稿按确认顺序排页。

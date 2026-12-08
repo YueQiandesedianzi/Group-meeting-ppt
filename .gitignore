@@ -26,6 +26,8 @@ history/
 *.ppt
 *.pdf
 ~$*
+!/examples/dsh-block-bridge/group-meeting.pptx
+!/examples/dsh-block-bridge/block-bridge-starter.pptx
 
 # 可能包含真实研究内容的本地 brief；保留 assets/demo_brief.yaml
 brief.yaml

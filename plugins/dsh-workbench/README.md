@@ -2,7 +2,7 @@
 
 工作台在本机 DeepSeek Harness（DSH）的 Web 界面中运行。它把 Word 段落、表格单元格、PDF 原页和实验图片整理成可回查的汇报材料。经确认的要点按导图顺序生成幻灯片，可逐页选版、微调，并下载为可编辑的 PowerPoint。每页的完整来源位置写入演讲者备注。
 
-[观看演示视频](../../README.md#演示视频) · [本机安装](#本机安装) · [操作流程](#操作流程) · [排查与验证](#排查与验证)
+[观看演示视频](../../README.md#演示视频) · [本机安装](#本机安装) · [试用示例](../../examples/dsh-block-bridge/README.md) · [操作流程](#操作流程) · [排查与验证](#排查与验证)
 
 ## 本机安装
 
@@ -10,12 +10,12 @@
 
 - **DSH**。以下命令适用于 Windows PowerShell。DSH Web 配置需提供本机目录选择服务和 DSH Office Kit，后者用于渲染 PDF 原页。先运行 `dsh --version` 确认命令可用。若命令未加入 `PATH`，可通过 DSH 安装目录下的 `resources/runtime/cli/bin/dsh.cmd` 完整路径调用。
 - **Python**。运行 `python --version` 确认当前终端能找到解释器。若使用虚拟环境，先激活，再在同一个终端安装依赖和启动 DSH。
-- **组会模板**。生成初稿时使用本机 `.pptx` 模板。模板需为 16:9（13⅓ × 7½ 英寸），至少有 4 页。第 4 页须包含已有文字的标题占位符，并保存原生演讲者备注。工作台从这页读取标题样式，沿用关联的版式、母版和备注母版。
+- **组会模板**。生成初稿时使用本机 `.pptx` 模板。模板需为 16:9（13⅓ × 7½ 英寸），至少有 4 页。第 4 页须包含已有文字的标题占位符，并保存原生演讲者备注。工作台从这页读取标题样式，沿用关联的版式、母版和备注母版。[示例模板与材料](../../examples/dsh-block-bridge/README.md)
 - **模型**。如需从材料开始 AI 梳理，请在 DSH 模型设置里选好默认模型，并配置该模型所需的账户或凭据。
 
 ### 安装并启动
 
-在仓库根目录运行以下命令。先把本机模板放到 `out/templates/group-meeting.pptx`，或在命令中改用你的模板路径。
+在仓库根目录运行以下命令。要生成初稿时，先把本机模板放到 `out/templates/group-meeting.pptx`，或改用你的模板路径。若只试用「打开 PPT 初稿」，可以跳过模板和模型配置，并省略设置 `GROUP_MEETING_PPT_TEMPLATE` 的命令。
 
 ```powershell
 python -m pip install -r plugins/dsh-workbench/requirements.txt
